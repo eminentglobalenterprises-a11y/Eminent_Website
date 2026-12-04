@@ -123,6 +123,7 @@ a.v{color:inherit;text-decoration:none}
 .vp-b{margin-top:clamp(64px,8vw,120px)}
 .vp-h{font-size:clamp(32px,4.4vw,64px);line-height:.95;margin:0 0 28px}.vp-h .s{color:var(--cobalt)}
 .vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.vp-grid:has(.vp-case){grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .vp-card{background:#f6f4ef;border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:8px;align-content:start}
 .vp-card b{font-size:18px}.vp-card span{color:var(--mute)}
 .pill2{justify-self:start;font-size:12px;font-weight:600;border:1px solid var(--ink);border-radius:999px;padding:3px 10px;color:var(--ink)!important}
