@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eminent Website Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident group portfolio, built to the grammar of the reference site
+   IDEA the Eminent "E" block, a solid mark whose three arms are the group's ventures
+   PICTURE the business names as black 3D letters that fly in and drift as a collage in the hero; the chrome E returns in the footer
+   COLOUR stone ground, ink sections, cobalt as the full-field signal, silver for 3D
+   TYPE Instrument Serif (light condensed serif) mixed with Archivo Expanded 800
+   LAYOUT one long scroll: hero, founders' word, statement, gallery, split, ventures, timeline, expertise, founders, footer */
+:root{color-scheme:light;--stone:#e9e6df;--stone2:#dcd8cf;--ink:#111216;--ink2:#1b1c21;--ink3:#26272d;--cobalt:#2f3bff;--cob-lt:#8a91ff;--silver:#c9ccd3;--mute:#4a4742;--mute-dk:#a9a69f;--line:rgba(17,18,22,.13);--line-dk:rgba(233,230,223,.12);--serif:"Instrument Serif",Georgia,serif;--sans:"Archivo",Helvetica,Arial,sans-serif}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--stone);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+::selection{background:var(--cobalt);color:#fff}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+img,svg{max-width:100%}
+.g{font-family:var(--sans);font-variation-settings:"wdth" 125;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.s{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(64px,9vw,140px) max(5vw,16px)}
+.dark{background:var(--ink);color:var(--stone)}
+.ripple{position:relative;isolation:isolate}
+.ripple>.flow{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.lede{max-width:56ch;font-size:17px;color:var(--mute)}
+.dark .lede{color:var(--mute-dk)}
+.h2{font-size:clamp(40px,6.4vw,96px);line-height:.92;margin:0}
+.h2 .s{color:var(--cobalt)}
+.dark .h2 .s{color:var(--cob-lt)}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;background:var(--cobalt);color:#fff;text-decoration:none;font-weight:700;font-size:14px;border:0;cursor:pointer}
+.pill:hover{background:#1e29e0}
+.slot{font-size:13px;color:var(--mute)}
+.dark .slot{color:var(--mute-dk)}
+/* preloader */
+.pre{position:fixed;inset:0;z-index:50;background:var(--cobalt);display:grid;place-items:center;animation:preOut .6s cubic-bezier(.7,0,.2,1) 1.9s forwards;pointer-events:none}
+.pre svg{width:84px;height:82px}
+.pre path{fill:#fff;animation:arm 1.1s cubic-bezier(.6,0,.2,1) .2s both}
+.pre p{position:absolute;bottom:28px;margin:0;color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em}
+@keyframes arm{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes preOut{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+.pre{clip-path:inset(0 0 0 0)}
+/* top bar */
+.top{position:fixed;top:0;left:0;right:0;z-index:20;mix-blend-mode:difference;display:flex;align-items:flex-start;justify-content:space-between;padding:18px max(3vw,16px);pointer-events:none}
+.top>*{pointer-events:auto}
+.wm{text-decoration:none;line-height:.86;display:block;color:#fff}
+.wm svg{display:block;height:clamp(30px,3vw,42px);width:auto}
+.top .mid{position:absolute;left:50%;top:22px;transform:translateX(-50%);width:26px}
+.acts{display:flex;gap:8px;position:fixed;top:18px;right:max(3vw,16px);z-index:21}
+body.prop .acts{display:none}
+.menu{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--stone);display:grid;place-items:center;cursor:pointer}
+.menu i{display:block;width:16px;height:7px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+/* hero */
+.hero{position:relative;min-height:max(100svh,640px);display:grid;place-items:center;overflow:hidden}
+.stage{position:absolute;inset:0}
+.stage canvas,.stage .fallback{position:absolute;inset:0;width:100%;height:100%}
+.fallback{display:grid;place-items:center}
+.fallback svg{position:absolute;width:0;height:0}.fallback p{margin:0;text-align:center;font-size:clamp(30px,6vw,80px);line-height:1}
+.stage.live .fallback{display:none}
+.say{position:absolute;left:50%;bottom:clamp(24px,5svh,48px);transform:translateX(-50%);width:min(560px,90vw);text-align:center;font-size:15px;color:var(--mute);margin:0}
+.say b{color:var(--ink);font-weight:600}
+.badge{position:absolute;right:max(3vw,16px);bottom:clamp(24px,5svh,48px);width:104px;height:104px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;text-align:center;font-size:11px;font-weight:700;line-height:1.25;text-transform:uppercase}
+.badge b{display:block;font-size:24px;font-family:var(--serif);font-weight:400}
+/* founders word */
+.word{text-align:center;overflow:hidden}
+.word .portrait{position:relative;width:min(520px,86vw);aspect-ratio:16/9;margin:28px auto 0;border-radius:6px;background:linear-gradient(160deg,#3a3b42,#1e1f24);display:grid;place-items:end start;padding:12px}
+.portrait .sig{position:absolute;inset:-12% -8%;width:116%;height:124%}
+.sig path{fill:none;stroke:var(--cob-lt);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:0}
+.word.play .sig path{animation:draw 2.4s cubic-bezier(.6,0,.2,1) both}
+@keyframes draw{from{stroke-dashoffset:1400}}
+.mq{display:flex;white-space:nowrap;font-size:clamp(44px,7vw,108px);line-height:1;margin-top:clamp(40px,6vw,80px)}
+.mq span{flex:none;padding-right:.4em;animation:mq 38s linear infinite}
+.mq.r span{animation-direction:reverse}
+.mq .s{color:var(--cob-lt)}
+@keyframes mq{to{transform:translateX(-100%)}}
+.stmt{text-align:center;font-size:clamp(36px,6.2vw,96px);line-height:.95;margin:clamp(64px,9vw,120px) auto 0;max-width:15ch}
+.stmt .s{color:var(--cob-lt)}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;row-gap:clamp(40px,6vw,96px)}
+.ph figcaption{font-size:12px;font-weight:700;text-transform:uppercase;margin-bottom:8px}
+.ph div{border-radius:4px;display:grid;place-items:center;position:relative}
+.ph div svg{width:22%;stroke:rgba(255,255,255,.9)}
+.ph div em{position:absolute;left:10px;bottom:8px;font-style:normal;font-size:12px;color:rgba(255,255,255,.85)}
+.ph{margin:0}
+.p1{grid-column:1/6}.p1 div{aspect-ratio:4/5;background:#2b3a8f}
+.p2{grid-column:8/12;margin-top:140px}.p2 div{aspect-ratio:1;background:#6a604f}
+.p3{grid-column:3/11}.p3 div{aspect-ratio:16/8;background:#23262e}
+.p4{grid-column:1/5}.p4 div{aspect-ratio:3/4;background:#4f5562}
+.gq{grid-column:6/12;align-self:center;font-family:var(--serif);font-size:clamp(30px,3.6vw,52px);line-height:1.05;margin:0}
+/* split */
+.split{display:flex;min-height:min(86svh,760px)}
+.split a{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(28px,4vw,56px);text-decoration:none;transition:flex .7s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden}
+.split a:hover{flex:1.45}
+.split .a1{background:var(--cobalt);color:#fff}
+.split .a2{background:var(--ink);color:var(--stone)}
+.split h3{margin:0;font-size:clamp(48px,7vw,112px);line-height:.88}
+.split h3 .s{display:block}
+.split p{max-width:34ch;margin:18px 0 0;font-size:16px;opacity:.85}
+.split .big{position:absolute;right:-4%;top:6%;width:44%;opacity:.16;stroke:currentColor}
+/* ventures */
+.vhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+/* venture pages */
+.vpage{display:none;padding:clamp(110px,12vw,170px) max(5vw,16px) clamp(64px,8vw,120px)}
+body.vp .vpage{display:block}body.vp #design>section:not(.vpage){display:none}
+a.v{color:inherit;text-decoration:none}
+.vp-back{display:inline-block;font-weight:600;font-size:14px;text-decoration:none;margin-bottom:28px}
+.vp-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.vp-top .h2{margin:6px 0 20px;font-size:clamp(28px,4.6vw,72px)}
+.vp-obj{aspect-ratio:1;background:var(--cobalt);border-radius:12px;display:grid;place-items:center}
+.vp-obj svg{width:46%;stroke:#fff}
+.vp-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:clamp(36px,5vw,64px) 0 0;border-top:1px solid var(--ink)}
+.vp-facts div{padding:16px 16px 0 0}.vp-facts dt{font-size:13px;color:var(--mute)}.vp-facts dd{margin:4px 0 0;font-weight:600}
+.vp-b{margin-top:clamp(64px,8vw,120px)}
+.vp-h{font-size:clamp(32px,4.4vw,64px);line-height:.95;margin:0 0 28px}.vp-h .s{color:var(--cobalt)}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.vp-card{background:#f6f4ef;border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:8px;align-content:start}
+.vp-card b{font-size:18px}.vp-card span{color:var(--mute)}
+.pill2{justify-self:start;font-size:12px;font-weight:600;border:1px solid var(--ink);border-radius:999px;padding:3px 10px;color:var(--ink)!important}
+.pill2.on{background:var(--cobalt);border-color:var(--cobalt);color:#fff!important}
+.nums.vp-nums{grid-template-columns:repeat(4,minmax(0,1fr))}
+.vp-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vp-chart{margin:0;background:#f6f4ef;border:1px solid var(--line);border-radius:10px;padding:22px;display:grid;gap:18px;align-content:start}
+.vp-chart figcaption b{display:block;font-size:18px}.vp-chart figcaption span{font-size:14px;color:var(--mute)}
+.cbar{display:grid;grid-template-columns:110px minmax(0,1fr) 84px;gap:12px;align-items:center;font-size:14px;color:var(--mute)}
+.cbar i{height:40px;border-radius:6px;background:var(--stone2);width:calc(var(--w)*100%);min-width:6px;transform-origin:left;animation:grow 1.4s cubic-bezier(.2,.8,.2,1) .2s both}
+.cbar.on i{background:var(--cobalt)}
+.cbar b{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;color:var(--ink);text-align:right}.cbar.on b{color:var(--cobalt)}
+@keyframes grow{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.cbar i{animation:none}}
+@media (max-width:760px){.vp-charts{grid-template-columns:minmax(0,1fr)}.cbar{grid-template-columns:84px minmax(0,1fr) 64px}.cbar b{font-size:26px}}
+.vp-logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.vp-logos div{aspect-ratio:2;border:1px dashed var(--mute);border-radius:10px;display:grid;place-items:center;font-size:13px;color:var(--mute)}
+.vp-ph{grid-template-columns:repeat(3,minmax(0,1fr))}.vp-ph div{aspect-ratio:4/5;background:var(--stone2);border:0}
+.vp-case dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}.vp-case dt{color:var(--mute)}.vp-case dd{margin:0}
+.vp-steps{list-style:none;margin:0;padding:0;border-left:1px solid var(--line);display:grid;gap:26px}
+.vp-steps li{position:relative;padding-left:24px;display:grid;gap:4px}
+.vp-steps li::before{content:"";position:absolute;left:-6px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--cobalt)}
+.vp-steps small{color:var(--mute)}.vp-steps b{font-size:20px}
+.vp-next{display:block;margin-top:clamp(64px,8vw,120px);padding-top:24px;border-top:1px solid var(--ink);text-decoration:none}
+.vp-next small{display:block;color:var(--mute)}.vp-next span{font-size:clamp(32px,4.4vw,64px)}
+.vp-next:hover span{color:var(--cobalt)}
+@media (max-width:760px){.vp-top{grid-template-columns:minmax(0,1fr)}.vp-obj{max-width:240px}.vp-facts,.nums.vp-nums,.vp-logos{grid-template-columns:repeat(2,minmax(0,1fr))}.vp-ph{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line-dk);background:transparent;color:var(--stone);font:600 14px var(--sans);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--stone);color:var(--ink)}
+.vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:12px}
+.v{background:var(--ink2);border:1px solid var(--line-dk);border-radius:8px;padding:14px;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.v:hover{transform:translateY(-6px);border-color:var(--cob-lt)}
+.v .obj{aspect-ratio:1.15;border-radius:6px;background:radial-gradient(circle at 50% 45%,var(--ink3),var(--ink2) 70%);display:grid;place-items:center}
+.v .obj svg{width:42%;stroke:var(--silver);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.v:hover .obj svg{transform:rotate(-8deg) scale(1.08)}
+.v .meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px}
+.v h4{margin:0;font-size:15px;line-height:1.25}
+.v small{font-size:13px;color:var(--mute-dk)}
+.v .loc{display:block;margin-top:4px;color:var(--cob-lt)}
+.v .yr{font-family:var(--serif);font-size:22px;color:var(--cob-lt)}
+.v.wide{background:var(--cobalt);border-color:var(--cobalt)}
+.v.wide .obj{background:rgba(255,255,255,.08)}
+.v.wide .obj svg{stroke:#fff}
+.v.wide small,.v.wide .yr{color:#e6e8ff}
+.v[hidden]{display:none}
+/* timeline */
+.tl{position:relative}
+.tl .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:96px 0 48px}
+.tl .hd{padding:0 max(5vw,16px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.track{display:flex;gap:0;margin-top:48px;will-change:transform;padding-left:max(5vw,16px)}
+.yr-col{flex:none;width:min(36vw,420px);padding-right:32px;border-left:1px solid var(--line);padding-left:20px;position:relative}
+.yr-col::before{content:"";position:absolute;left:-6px;top:0;width:11px;height:11px;border-radius:50%;background:var(--cobalt)}
+.yr-col .y{font-size:clamp(72px,9vw,150px);line-height:.85;color:transparent;-webkit-text-stroke:1.5px var(--ink);margin:18px 0 22px}
+.yr-col:hover .y{color:var(--cobalt);-webkit-text-stroke-color:var(--cobalt)}
+.yr-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.yr-col li{font-weight:600;font-size:17px}
+.yr-col li span{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.yr-col.now{width:min(48vw,560px)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.nums b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(44px,4.6vw,68px);line-height:1;color:var(--cobalt)}
+.nums span{font-size:14px;color:var(--mute)}
+.bar{height:2px;background:var(--line);margin:40px max(5vw,16px) 0;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--cobalt)}
+/* expertise */
+.exp{background:var(--cobalt);color:#fff}
+.exp .h2 .s{color:#fff;font-style:italic}
+.rows{margin-top:48px;border-top:1px solid rgba(255,255,255,.3)}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.3)}
+.row h3{margin:0;font-size:clamp(26px,3.6vw,54px);line-height:1;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.row p{margin:0;font-size:16px;color:#e6e8ff;opacity:.55;transition:opacity .4s}
+.row:hover h3{transform:translateX(14px)}
+.row:hover p{opacity:1}
+/* founders */
+.fan{position:relative;height:500px;margin-top:40px}
+.fc{position:absolute;left:50%;top:20px;width:270px;margin-left:-135px;border-radius:14px;background:#f6f4ef;border:1px solid var(--line);padding:12px;cursor:pointer;transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .4s;box-shadow:0 18px 40px rgba(17,18,22,.14);text-align:left;font:inherit;color:inherit}
+.fc .face{aspect-ratio:4/5;border-radius:8px;background:linear-gradient(170deg,#30323a,#15161a);display:grid;place-items:center;position:relative;overflow:hidden}
+.fc .face svg{width:46%;opacity:.5}
+.fc .face span{position:absolute;left:10px;bottom:8px;font-size:12px;color:#cfcdc6}
+.fc h4{margin:12px 0 0;font-size:17px}
+.fc p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.fc .fx{display:none}
+.fc[aria-pressed=true]{box-shadow:0 30px 60px rgba(17,18,22,.24);outline:2px solid var(--cobalt)}
+.fdet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:24px;padding-top:28px;border-top:1px solid var(--line)}
+.fdet h3{margin:0;font-size:clamp(28px,3.4vw,48px);line-height:1}
+.fdet ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.fnav{display:none;gap:8px;justify-content:center;margin-top:12px}
+.fnav button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#f6f4ef;cursor:pointer;font:700 18px var(--sans)}
+/* footer */
+.foot{padding:0 max(2vw,10px) max(2vw,10px)}
+.fpanel{position:relative;background:var(--ink);color:var(--stone);border-radius:28px;padding:clamp(64px,8vw,120px) max(4vw,16px) 28px;overflow:hidden}
+.fpanel::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(360px,50%);height:22px;background:var(--stone);border-radius:0 0 18px 18px}
+.fbig{text-align:center;font-size:clamp(44px,8vw,132px);line-height:.88;margin:0}
+.fbig .s{color:var(--cob-lt)}
+.fmark{width:clamp(120px,16vw,200px);margin:28px auto 0;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
+.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+.fcols h5{margin:0 0 10px;font-size:13px;color:var(--mute-dk);font-weight:600}
+.fcols a,.fcols span{display:block;text-decoration:none;font-weight:700;text-transform:uppercase;font-size:15px;line-height:1.9}
+.fcols a:hover{color:var(--cob-lt)}
+.fcols a.pill,.fcols a.pill:hover{color:#fff;display:inline-flex}
+.brands{display:flex;white-space:nowrap;overflow:hidden;margin-top:48px;border-top:1px solid var(--line-dk);padding-top:20px;font-size:22px}
+.brands span{flex:none;animation:mq 30s linear infinite;padding-right:2em}
+.brands i{font-style:normal;padding:0 1.2em;opacity:.7}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:20px;font-size:13px;color:var(--mute-dk)}
+/* view switch + proposal */
+.sw{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;display:flex;background:var(--ink);border-radius:12px;padding:4px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.sw a{min-height:40px;display:flex;align-items:center;padding:0 16px;border-radius:9px;color:var(--stone);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.sw a[aria-current=page]{background:var(--cobalt);color:#fff}
+#proposal{display:none;background:#f6f4ef}
+body.prop #proposal{display:block}
+body.prop #design,body.prop .top,body.prop .pre{display:none}
+.doc{max-width:980px;margin:0 auto;padding:clamp(40px,6vw,88px) max(5vw,16px) 120px}
+.doc h1{font-size:clamp(36px,5vw,60px);line-height:1;margin:0 0 18px}
+.doc h2{font-size:clamp(26px,3vw,36px);line-height:1.05;margin:72px 0 16px}
+.doc p,.doc li{max-width:70ch}
+.doc .lead{font-size:19px;color:var(--ink)}
+.idrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.idbox{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}
+.idbox h3{margin:0 0 10px;font-size:15px}
+.sw2{display:flex;gap:8px;flex-wrap:wrap}
+.sw2 div{flex:1 1 70px;border-radius:8px;height:72px;padding:6px 8px;font-size:12px;display:flex;align-items:flex-end;border:1px solid var(--line)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td b{font-weight:700}
+.phase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:8px}
+.phase div{background:var(--ink);color:var(--stone);padding:14px;font-size:14px}
+.phase div:nth-child(2){background:#2a2b31}.phase div:nth-child(3){background:var(--cobalt)}.phase div:nth-child(4){background:#1f28c9}
+.phase b{display:block;font-size:16px;margin-bottom:4px}
+.ask li{margin-bottom:8px}
+@media (max-width:900px){
+.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tl .pin{position:relative;height:auto;padding:72px 0}
+.track{flex-direction:column;transform:none!important;padding:0 max(5vw,16px);gap:28px}
+.yr-col,.yr-col.now{width:auto}
+.bar{display:none}
+.idrow{grid-template-columns:minmax(0,1fr)}
+.phase{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:700px){
+.top .mid{display:none}
+
+.badge{width:88px;height:88px;font-size:11px}.badge b{font-size:19px}
+.say{bottom:178px;font-size:14px}
+.gal{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.p1,.p3,.gq{grid-column:1/-1}.p2{grid-column:2;margin-top:0}.p4{grid-column:1;grid-row:3}
+.split{flex-direction:column;min-height:0}
+.split a{min-height:340px}.split a:hover{flex:1}
+.row{grid-template-columns:minmax(0,1fr);gap:6px}.row p{opacity:1}
+.fan{height:auto;display:grid;gap:12px;margin-top:28px}
+.fc{position:static;margin:0;width:auto;transform:none!important;box-shadow:0 8px 22px rgba(17,18,22,.08);display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:14px;align-items:center;padding:12px;cursor:default}
+.fc[aria-pressed]{outline:none;box-shadow:0 8px 22px rgba(17,18,22,.08)}
+.fc .face{grid-row:span 2;aspect-ratio:1}.fc .face span{display:none}
+.fc h4{margin:0;align-self:end}.fc p{align-self:start}
+.fc .fx{display:grid;grid-column:1/-1;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--ink)}
+.fc .fx span{position:relative;padding-left:16px}
+.fc .fx span::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--cobalt)}
+.fc{opacity:0;translate:0 28px;transition:opacity .7s,translate .7s cubic-bezier(.2,.8,.2,1)}.fc.in{opacity:1;translate:0 0}
+.fnav,.fdet{display:none}
+.fcols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.v .meta{flex-direction:column-reverse;align-items:flex-start;gap:4px}
+.v .yr{font-size:18px}
+.v{padding:10px;flex-direction:row;align-items:center;gap:14px}
+.vgrid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:10px}
+.v .obj{width:84px;flex:none;aspect-ratio:1}
+.v .meta{margin-top:0;flex:1}
+.v small{display:block;line-height:1.4}
+}
+@media (hover:none){
+.v.in{transform:translateY(-6px);border-color:var(--cob-lt)}
+.v.in .obj svg{transform:rotate(-8deg) scale(1.08)}
+.row.in h3{transform:translateX(14px)}
+.yr-col.in .y{color:var(--cobalt);-webkit-text-stroke-color:var(--cobalt)}
+}
+.cbar i{animation-play-state:paused}.vp-chart.in .cbar i{animation-play-state:running}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+.pre{display:none}
+html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="pre" aria-hidden="true">
+  <svg viewBox="10 10 82 80"><path d="M10 10H92L84.35 28H30V41H79.9L72.2 59H30V72H65.6L58 90H10Z"/></svg>
+  <p>Eminent Global Enterprises</p>
+</div>
+
+<header class="top">
+  <a class="wm" href="#home" aria-label="Eminent Global Enterprises LLP, home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-12.00 -12.00 602.99 124.00" aria-hidden="true"><path fill="#FFFFFF" transform="translate(-12.50 -12.50) scale(1.25)" d="M10 10H92L84.35 28H30V41H79.9L72.2 59H30V72H65.6L58 90H10Z"/><path fill="#FFFFFF" d="M142.65892771729227 50.0V-0.11249686816691451H194.89932722530978V10.886928013392854H157.54025971437682V19.303800621811224H190.24887538720844V29.946730366253643H157.54025971437682V39.00057511844023H195.48241760431853V50.0Z M205.5598023528608 50.0V-0.11249686816691451H228.7817752938229L237.37296288493076 21.615698455721574Q237.92277753735425 22.97993206769315 238.62233295941147 25.01758097212099Q239.32188838146868 27.055229876548832 240.03491424471576 29.192705960732503Q240.74794010796285 31.330182044916178 241.2787502277697 32.987562351949705H241.78895430940236Q242.28648870262393 31.469619795462826 242.98287670257838 29.441473157343292Q243.6792647025328 27.41332651922376 244.41526327327807 25.31942918071246Q245.15126184402334 23.225531842201164 245.7343522230321 21.68224990889213L254.32553981413997 -0.11249686816691451H276.9058072726859V50.0H262.0640858463921V24.141023596938773Q262.0640858463921 22.585071975218657 262.10052899508014 20.697964593203352Q262.1369721437682 18.810857211188043 262.2098584411443 16.979998263256192Q262.2827447385204 15.14913931532434 262.3160204651057 13.818181429938043H261.732930086097Q261.28927745763485 15.228360456905975 260.6467712224399 17.13527312431669Q260.00426498724494 19.042185791727405 259.3617587520499 20.9094878883473Q258.71925251685497 22.7767899849672 258.16943786443153 24.141023596938773L247.66893534757656 50.0H234.0694128097668L223.53563456632654 24.141023596938773Q222.80043674836008 22.20797079992711 222.10168207908166 20.24480969843294Q221.40292740980323 18.281648596938773 220.8697506206724 16.58309180256924Q220.33657383154156 14.884535008199705 219.9721423446611 13.818181429938043H219.38905196565236Q219.46193826302843 14.851259281614432 219.49838141171648 16.549816075983962Q219.53482456040453 18.248372870353496 219.57126770909258 20.211533971847665Q219.60771085778063 22.174695073341834 219.60771085778063 24.141023596938773V50.0Z M289.2332717406159 50.0V-0.11249686816691451H304.0749931669097V50.0Z M316.4198606618987 50.0V-0.11249686816691451H329.69456228361884L355.67382954856055 23.26827424608236Q356.344077418914 23.832360092474488 357.378756776148 24.860704605502914Q358.413436133382 25.88904911853134 359.5376396512847 26.99027992893586Q360.66184316918736 28.09151073934038 361.5238090492894 28.980417501822156H362.1861205698798Q362.1528448432945 27.693803525874635 362.10293125341656 25.71476972485423Q362.05301766353864 23.73573592383382 362.05301766353864 22.19878883473032V-0.11249686816691451H376.1009261684585V50.0H363.00527286807585L337.66610957999274 27.119895112062682Q335.9358429755831 25.581346517401602 334.02336062773327 23.701339143358233Q332.1108782798834 21.821331769314867 330.957367210277 20.674155543913994H330.36794198706275Q330.401217713648 21.66128798059402 330.43449344023327 23.75281864978134Q330.4677691668185 25.844349318968657 330.4677691668185 28.271804676111515V50.0Z M388.4315224694789 50.0V-0.11249686816691451H440.6719219774964V10.886928013392854H403.31285446656346V19.303800621811224H436.0214701393951V29.946730366253643H403.31285446656346V39.00057511844023H441.2550123565052V50.0Z M451.33239710504745 50.0V-0.11249686816691451H464.60709872676756L490.5863659917093 23.26827424608236Q491.25661386206275 23.832360092474488 492.29129321929673 24.860704605502914Q493.3259725765307 25.88904911853134 494.4501760944334 26.99027992893586Q495.5743796123361 28.09151073934038 496.43634549243814 28.980417501822156H497.0986570130285Q497.0653812864432 27.693803525874635 497.0154676965653 25.71476972485423Q496.96555410668736 23.73573592383382 496.96555410668736 22.19878883473032V-0.11249686816691451H511.0134626116072V50.0H497.9178093112246L472.57864602314146 27.119895112062682Q470.84837941873184 25.581346517401602 468.935897070882 23.701339143358233Q467.02341472303215 21.821331769314867 465.86990365342575 20.674155543913994H465.2804784302115Q465.31375415679673 21.66128798059402 465.347029883382 23.75281864978134Q465.38030560996725 25.844349318968657 465.38030560996725 28.271804676111515V50.0Z M540.6767264941691 50.0V11.832848373724488H518.9613432147413V-0.11249686816691451H577.2338311998907V11.832848373724488H555.5184479204629V50.0Z"/><path fill="#FFFFFF" d="M143.85276967930028 100.22740524781341Q140.8396501457726 100.22740524781341 139.17201166180757 98.60714285714286Q137.50437317784255 96.9868804664723 137.50437317784255 93.5Q137.50437317784255 91.2069970845481 138.2908163265306 89.71938775510205Q139.07725947521865 88.23177842565597 140.56486880466474 87.50218658892129Q142.0524781341108 86.77259475218659 144.13702623906707 86.77259475218659Q145.3877551020408 86.77259475218659 146.48688046647231 87.05685131195335Q147.5860058309038 87.34110787172011 148.4293002915452 87.91909620991254Q149.2725947521866 88.49708454810495 149.7463556851312 89.36880466472303Q150.2201166180758 90.24052478134111 150.2201166180758 91.43440233236151H147.6807580174927Q147.6807580174927 90.80903790087464 147.40597667638485 90.32580174927114Q147.13119533527697 89.84256559766764 146.64795918367346 89.51093294460642Q146.16472303206996 89.17930029154519 145.53935860058309 89.01822157434403Q144.9139941690962 88.85714285714286 144.2128279883382 88.85714285714286Q143.17055393586006 88.85714285714286 142.384110787172 89.13192419825073Q141.59766763848395 89.4067055393586 141.07653061224488 89.96574344023324Q140.55539358600583 90.52478134110787 140.29956268221576 91.35860058309038Q140.04373177842567 92.19241982507289 140.04373177842567 93.31049562682216V93.70845481049562Q140.04373177842567 95.24344023323616 140.4795918367347 96.22886297376093Q140.91545189504373 97.21428571428571 141.7966472303207 97.67857142857142Q142.67784256559767 98.14285714285714 143.98542274052477 98.14285714285714Q145.10349854227405 98.14285714285714 145.94679300291546 97.80174927113703Q146.79008746355686 97.46064139941691 147.27332361516034 96.80685131195335Q147.75655976676384 96.15306122448979 147.75655976676384 95.20553935860059V95.07288629737609H143.6064139941691V93.0262390670554H150.2201166180758V100.0H148.45772594752188L148.24927113702623 98.5597667638484Q147.6807580174927 99.12827988338192 147.03644314868805 99.49781341107871Q146.3921282798834 99.86734693877551 145.61516034985425 100.04737609329446Q144.83819241982508 100.22740524781341 143.85276967930028 100.22740524781341Z M161.94051089823685 100.0V87.0H164.4040677495488V97.85860058309038H170.92301818686659V100.0Z M187.66527835624044 100.22740524781341Q185.63758156323752 100.22740524781341 184.15944745245037 99.49781341107871Q182.68131334166318 98.76822157434403 181.89487019297513 97.27113702623907Q181.10842704428708 95.77405247813411 181.10842704428708 93.5Q181.10842704428708 91.2069970845481 181.89487019297513 89.71938775510205Q182.68131334166318 88.23177842565597 184.15944745245037 87.50218658892129Q185.63758156323752 86.77259475218659 187.66527835624044 86.77259475218659Q189.71192558656114 86.77259475218659 191.1805844786894 87.50218658892129Q192.64924337081771 88.23177842565597 193.43568651950577 89.71938775510205Q194.22212966819382 91.2069970845481 194.22212966819382 93.5Q194.22212966819382 95.77405247813411 193.43568651950577 97.27113702623907Q192.64924337081771 98.76822157434403 191.1805844786894 99.49781341107871Q189.71192558656114 100.22740524781341 187.66527835624044 100.22740524781341ZM187.66527835624044 98.14285714285714Q188.65070109676523 98.14285714285714 189.39924337081771 97.85860058309038Q190.1477856448702 97.57434402332362 190.65944745245037 97.01530612244898Q191.17110926003053 96.45626822157435 191.4364153824795 95.63192419825073Q191.70172150492849 94.80758017492711 191.70172150492849 93.72740524781341V93.31049562682216Q191.70172150492849 92.21137026239067 191.4364153824795 91.37755102040816Q191.17110926003053 90.54373177842565 190.65944745245037 89.98469387755102Q190.1477856448702 89.42565597667638 189.39924337081771 89.14139941690962Q188.65070109676523 88.85714285714286 187.66527835624044 88.85714285714286Q186.67985561571567 88.85714285714286 185.93131334166318 89.14139941690962Q185.1827710676107 89.42565597667638 184.67110926003053 89.98469387755102Q184.15944745245037 90.54373177842565 183.9036165486603 91.37755102040816Q183.6477856448702 92.21137026239067 183.6477856448702 93.31049562682216V93.72740524781341Q183.6477856448702 94.80758017492711 183.9036165486603 95.63192419825073Q184.15944745245037 96.45626822157435 184.67110926003053 97.01530612244898Q185.1827710676107 97.57434402332362 185.93131334166318 97.85860058309038Q186.67985561571567 98.14285714285714 187.66527835624044 98.14285714285714Z M205.46876301541025 100.0V87.0H212.55622657226155Q213.59850062473967 87.0 214.4228446480633 87.39795918367346Q215.2471886713869 87.79591836734694 215.7209496043315 88.51603498542275Q216.19471053727614 89.23615160349854 216.19471053727614 90.20262390670554Q216.19471053727614 90.94169096209913 215.91045397750935 91.54810495626822Q215.6261974177426 92.15451895043732 215.14296126613908 92.56195335276968Q214.6597251145356 92.96938775510205 214.05331112036652 93.17784256559767V93.25364431486881Q214.7734277384423 93.40524781341108 215.34194085797583 93.83163265306123Q215.91045397750935 94.25801749271137 216.2326114119117 94.91180758017492Q216.55476884631403 95.56559766763849 216.55476884631403 96.41836734693878Q216.55476884631403 97.63119533527697 216.01468138275717 98.4271137026239Q215.47459391920032 99.22303206997084 214.57444814660556 99.61151603498541Q213.67430237401084 100.0 212.55622657226155 100.0ZM207.9323198667222 97.89650145772595H212.23406913785922Q213.01103706788837 97.89650145772595 213.51322365680966 97.47011661807579Q214.01541024573095 97.04373177842565 214.01541024573095 96.134110787172Q214.01541024573095 95.60349854227405 213.8069554352353 95.20553935860059Q213.59850062473967 94.80758017492711 213.17211578508955 94.5896501457726Q212.7457309454394 94.37172011661808 212.08246563931695 94.37172011661808H207.9323198667222ZM207.9323198667222 92.3061224489796H211.9119117034569Q212.48042482299041 92.3061224489796 212.868908788005 92.09766763848395Q213.25739275301956 91.88921282798833 213.45637234485628 91.52915451895043Q213.65535193669302 91.16909620991254 213.65535193669302 90.73323615160349Q213.65535193669302 89.899416909621 213.2100166597251 89.50145772594752Q212.76468138275717 89.10349854227405 212.04456476468138 89.10349854227405H207.9323198667222Z M226.4559211439678 100.0 231.5156879078162 87.0H234.62355962793282L239.702276829099 100.0H237.03026516729142L235.98799111481327 97.23323615160349H230.03755379702903L228.99527974455088 100.0ZM230.81452172705818 95.14868804664724H235.19207274746634L233.88449257253922 91.62390670553935Q233.80869082326808 91.43440233236151 233.70446341802028 91.14067055393586Q233.60023601277246 90.84693877551021 233.48653338886575 90.49635568513119Q233.37283076495905 90.14577259475219 233.25912814105234 89.78571428571428Q233.14542551714564 89.42565597667638 233.05067333055672 89.14139941690962H232.9559211439678Q232.8422185200611 89.5204081632653 232.68113980285995 90.01311953352769Q232.52006108565877 90.50583090379008 232.3684575871165 90.94169096209913Q232.21685408857422 91.37755102040816 232.1221019019853 91.62390670553935Z M250.19089268360406 100.0V87.0H252.654449534916V97.85860058309038H259.17339997223377V100.0Z  M282.689990281827 100.0V87.0H292.8284742468416V89.10349854227405H285.153547133139V92.3061224489796H291.9946550048591V94.40962099125365H285.153547133139V97.89650145772595H292.9421768707483V100.0Z M304.3783145911426 100.0V87.0H306.7281688185479L312.2806469526587 94.67492711370262Q312.3753991392476 94.78862973760933 312.5080522004721 94.98760932944606Q312.64070526169655 95.1865889212828 312.75440788560326 95.37609329446065Q312.86811050950996 95.56559766763849 312.90601138414553 95.67930029154519H313.0007635707345Q313.0007635707345 95.41399416909621 313.0007635707345 95.16763848396502Q313.0007635707345 94.92128279883381 313.0007635707345 94.67492711370262V87.0H315.3695682354575V100.0H313.03866444537005L307.4672358739415 92.26822157434403Q307.3156323753992 92.04081632653062 307.1166527835625 91.7091836734694Q306.9176731917257 91.37755102040816 306.8418714424546 91.24489795918367H306.74711925586564Q306.74711925586564 91.49125364431487 306.74711925586564 91.74708454810497Q306.74711925586564 92.00291545189505 306.74711925586564 92.26822157434403V100.0Z M330.387338608913 100.0V89.12244897959184H326.2371928363183V87.0H337.01999167013753V89.12244897959184H332.850895460225V100.0Z M347.88761627099825 100.0V87.0H358.02610023601284V89.10349854227405H350.35117312231023V92.3061224489796H357.19228099403034V94.40962099125365H350.35117312231023V97.89650145772595H358.13980285991954V100.0Z M369.57594058031384 100.0V87.0H376.41704845203395Q377.8572816881856 87.0 378.8048035540748 87.49271137026238Q379.752325419964 87.98542274052478 380.2260863529086 88.89504373177843Q380.6998472858532 89.80466472303206 380.6998472858532 91.03644314868805Q380.6998472858532 92.3061224489796 380.1313341663197 93.28206997084548Q379.56282104678615 94.25801749271137 378.4636956823547 94.75072886297376L381.15465778148007 100.0H378.4636956823547L376.07594058031384 95.16763848396502H372.0394974316258V100.0ZM372.0394974316258 93.10204081632654H376.2275440788561Q377.17506594474537 93.10204081632654 377.6867277523255 92.5524781341108Q378.1983895599057 92.00291545189505 378.1983895599057 91.03644314868805Q378.1983895599057 90.41107871720116 377.9709843120923 89.98469387755102Q377.7435790642789 89.55830903790087 377.30771900596983 89.33090379008746Q376.8718589476608 89.10349854227405 376.2275440788561 89.10349854227405H372.0394974316258Z M392.1170345689297 100.0V87.0H398.6359850062475Q400.0762182423991 87.0 401.01426488962943 87.51166180758017Q401.9523115368597 88.02332361516035 402.42607246980435 88.95189504373178Q402.8998334027489 89.88046647230321 402.8998334027489 91.16909620991254Q402.8998334027489 92.43877551020408 402.40712203248654 93.3862973760933Q401.91441066222416 94.33381924198251 400.9384631403583 94.85495626822157Q399.9625156184924 95.37609329446065 398.503331945023 95.37609329446065H394.58059142024166V100.0ZM394.58059142024166 93.27259475218659H398.42753019575184Q399.3750520616411 93.27259475218659 399.89618908788015 92.71355685131195Q400.4173261141192 92.15451895043732 400.4173261141192 91.16909620991254Q400.4173261141192 90.50583090379008 400.1899208663058 90.05102040816325Q399.9625156184924 89.59620991253644 399.52665556018337 89.34985422740525Q399.0907955018743 89.10349854227405 398.42753019575184 89.10349854227405H394.58059142024166Z M413.7674580036097 100.0V87.0H420.6085658753298Q422.04879911148146 87.0 422.99632097737066 87.49271137026238Q423.94384284325986 87.98542274052478 424.4176037762045 88.89504373177843Q424.89136470914906 89.80466472303206 424.89136470914906 91.03644314868805Q424.89136470914906 92.3061224489796 424.32285158961554 93.28206997084548Q423.754338470082 94.25801749271137 422.65521310565055 94.75072886297376L425.34617520477593 100.0H422.65521310565055L420.2674580036097 95.16763848396502H416.2310148549217V100.0ZM416.2310148549217 93.10204081632654H420.419061502152Q421.36658336804123 93.10204081632654 421.8782451756214 92.5524781341108Q422.38990698320157 92.00291545189505 422.38990698320157 91.03644314868805Q422.38990698320157 90.41107871720116 422.16250173538816 89.98469387755102Q421.93509648757475 89.55830903790087 421.4992364292657 89.33090379008746Q421.0633763709567 89.10349854227405 420.419061502152 89.10349854227405H416.2310148549217Z M436.30855199222555 100.0V87.0H438.7721088435375V100.0Z M455.457517700958 100.22740524781341Q454.37734277384436 100.22740524781341 453.3919200333196 99.99052478134111Q452.40649729279477 99.75364431486881 451.6484798000834 99.25145772594752Q450.89046230737205 98.74927113702624 450.454602249063 98.00072886297376Q450.018742190754 97.25218658892128 450.018742190754 96.22886297376093Q450.018742190754 96.11516034985422 450.02821740941283 96.00145772594752Q450.03769262807174 95.88775510204081 450.03769262807174 95.83090379008746H452.5201999167015Q452.5201999167015 95.86880466472303 452.5107246980426 95.97303206997084Q452.5012494793837 96.07725947521865 452.5012494793837 96.15306122448979Q452.5012494793837 96.77842565597668 452.86130778842164 97.2237609329446Q453.2213660974595 97.66909620991254 453.90358184089973 97.90597667638484Q454.58579758433996 98.14285714285714 455.5143690129114 98.14285714285714Q456.1397334443983 98.14285714285714 456.6229695960018 98.067055393586Q457.10620574760526 97.99125364431487 457.4567888379843 97.84912536443149Q457.8073719283633 97.7069970845481 458.0347771761767 97.50801749271137Q458.2621824239901 97.30903790087464 458.3664098292379 97.06268221574345Q458.47063723448576 96.81632653061224 458.47063723448576 96.53206997084548Q458.47063723448576 95.98250728862973 458.12952936276565 95.62244897959184Q457.7884214910455 95.26239067055394 457.21043315285306 95.01603498542275Q456.6324448146607 94.76967930029154 455.902852977926 94.57069970845481Q455.1732611411913 94.37172011661808 454.405768429821 94.16326530612244Q453.63827571845076 93.95481049562682 452.90868388171606 93.66107871720116Q452.17909204498136 93.36734693877551 451.60110370678893 92.95043731778426Q451.0231153685965 92.533527696793 450.6820074968764 91.89868804664724Q450.3408996251563 91.26384839650146 450.3408996251563 90.3731778425656Q450.3408996251563 89.46355685131195 450.72938359017087 88.78134110787173Q451.11786755518546 88.09912536443149 451.8285089546024 87.65379008746356Q452.5391503540193 87.20845481049562 453.4866722199085 86.99052478134111Q454.4341940857977 86.77259475218659 455.55226988754697 86.77259475218659Q456.5945439400251 86.77259475218659 457.51364014993766 86.99052478134111Q458.4327363598502 87.20845481049562 459.13390254060823 87.67274052478135Q459.8350687213662 88.13702623906705 460.23302790503965 88.84766763848395Q460.63098708871314 89.55830903790087 460.63098708871314 90.54373177842565V90.77113702623907H458.186380674719V90.58163265306122Q458.186380674719 90.03206997084548 457.85474802165777 89.65306122448979Q457.5231153685965 89.27405247813411 456.9261765930863 89.06559766763849Q456.32923781757614 88.85714285714286 455.53331945022916 88.85714285714286Q454.6805497709289 88.85714285714286 454.0741357767598 89.01822157434403Q453.46772178259073 89.17930029154519 453.1455643481884 89.49198250728863Q452.823406913786 89.80466472303206 452.823406913786 90.25947521865889Q452.823406913786 90.73323615160349 453.1645147855061 91.05539358600583Q453.50562265722624 91.37755102040816 454.08361099541867 91.60495626822157Q454.6615993336111 91.83236151603498 455.3911911703458 92.02186588921282Q456.1207830070805 92.21137026239067 456.88827571845076 92.42930029154519Q457.655768429821 92.6472303206997 458.3853602665557 92.93148688046648Q459.1149521032904 93.21574344023324 459.69294044148285 93.64212827988338Q460.2709287796753 94.06851311953352 460.6120366513954 94.6938775510204Q460.9531445231155 95.3192419825073 460.9531445231155 96.19096209912536Q460.9531445231155 97.65014577259475 460.2425031236986 98.5408163265306Q459.53186172428167 99.43148688046647 458.2906080799668 99.82944606413994Q457.04935443565194 100.22740524781341 455.457517700958 100.22740524781341Z M472.1997778703319 100.0V87.0H482.3382618353465V89.10349854227405H474.6633347216439V92.3061224489796H481.504442593364V94.40962099125365H474.6633347216439V97.89650145772595H482.4519644592532V100.0Z M498.73941413300025 100.22740524781341Q497.6592392058866 100.22740524781341 496.6738164653618 99.99052478134111Q495.688393724837 99.75364431486881 494.93037623212564 99.25145772594752Q494.1723587394143 98.74927113702624 493.7364986811052 98.00072886297376Q493.3006386227962 97.25218658892128 493.3006386227962 96.22886297376093Q493.3006386227962 96.11516034985422 493.31011384145506 96.00145772594752Q493.31958906011397 95.88775510204081 493.31958906011397 95.83090379008746H495.8020963487437Q495.8020963487437 95.86880466472303 495.79262113008485 95.97303206997084Q495.78314591142595 96.07725947521865 495.78314591142595 96.15306122448979Q495.78314591142595 96.77842565597668 496.1432042204639 97.2237609329446Q496.50326252950174 97.66909620991254 497.18547827294196 97.90597667638484Q497.8676940163822 98.14285714285714 498.79626544495363 98.14285714285714Q499.42162987644053 98.14285714285714 499.904866028044 98.067055393586Q500.3881021796475 97.99125364431487 500.7386852700265 97.84912536443149Q501.0892683604055 97.7069970845481 501.31667360821893 97.50801749271137Q501.54407885603234 97.30903790087464 501.64830626128014 97.06268221574345Q501.752533666528 96.81632653061224 501.752533666528 96.53206997084548Q501.752533666528 95.98250728862973 501.4114257948079 95.62244897959184Q501.0703179230877 95.26239067055394 500.4923295848953 95.01603498542275Q499.9143412467029 94.76967930029154 499.1847494099682 94.57069970845481Q498.4551575732335 94.37172011661808 497.68766486186325 94.16326530612244Q496.920172150493 93.95481049562682 496.1905803137583 93.66107871720116Q495.4609884770236 93.36734693877551 494.88300013883116 92.95043731778426Q494.30501180063874 92.533527696793 493.9639039289186 91.89868804664724Q493.6227960571985 91.26384839650146 493.6227960571985 90.3731778425656Q493.6227960571985 89.46355685131195 494.0112800222131 88.78134110787173Q494.3997639872277 88.09912536443149 495.11040538664463 87.65379008746356Q495.8210467860615 87.20845481049562 496.7685686519507 86.99052478134111Q497.7160905178399 86.77259475218659 498.8341663195892 86.77259475218659Q499.87644037206735 86.77259475218659 500.7955365819799 86.99052478134111Q501.7146327918924 87.20845481049562 502.41579897265046 87.67274052478135Q503.11696515340844 88.13702623906705 503.5149243370819 88.84766763848395Q503.9128835207554 89.55830903790087 503.9128835207554 90.54373177842565V90.77113702623907H501.4682771067612V90.58163265306122Q501.4682771067612 90.03206997084548 501.1366444537 89.65306122448979Q500.80501180063874 89.27405247813411 500.20807302512856 89.06559766763849Q499.6111342496184 88.85714285714286 498.8152158822714 88.85714285714286Q497.96244620297114 88.85714285714286 497.35603220880205 89.01822157434403Q496.74961821463296 89.17930029154519 496.4274607802306 89.49198250728863Q496.10530334582825 89.80466472303206 496.10530334582825 90.25947521865889Q496.10530334582825 90.73323615160349 496.44641121754836 91.05539358600583Q496.78751908926847 91.37755102040816 497.3655074274609 91.60495626822157Q497.9434957656533 91.83236151603498 498.673087602388 92.02186588921282Q499.4026794391227 92.21137026239067 500.170172150493 92.42930029154519Q500.93766486186325 92.6472303206997 501.66725669859795 92.93148688046648Q502.39684853533265 93.21574344023324 502.9748368735251 93.64212827988338Q503.5528252117175 94.06851311953352 503.8939330834376 94.6938775510204Q504.23504095515773 95.3192419825073 504.23504095515773 96.19096209912536Q504.23504095515773 97.65014577259475 503.52439955574084 98.5408163265306Q502.8137581563239 99.43148688046647 501.572504512009 99.82944606413994Q500.33125086769417 100.22740524781341 498.73941413300025 100.22740524781341Z  M528.2253921976956 100.0V87.0H530.6889490490075V97.85860058309038H537.2078994863253V100.0Z M547.9807719005971 100.0V87.0H550.4443287519091V97.85860058309038H556.9632791892269V100.0Z M567.7361516034987 100.0V87.0H574.2551020408165Q575.6953352769681 87.0 576.6333819241984 87.51166180758017Q577.5714285714288 88.02332361516035 578.0451895043734 88.95189504373178Q578.5189504373179 89.88046647230321 578.5189504373179 91.16909620991254Q578.5189504373179 92.43877551020408 578.0262390670555 93.3862973760933Q577.5335276967932 94.33381924198251 576.5575801749274 94.85495626822157Q575.5816326530614 95.37609329446065 574.122448979592 95.37609329446065H570.1997084548107V100.0ZM570.1997084548107 93.27259475218659H574.0466472303209Q574.99416909621 93.27259475218659 575.5153061224491 92.71355685131195Q576.0364431486882 92.15451895043732 576.0364431486882 91.16909620991254Q576.0364431486882 90.50583090379008 575.8090379008748 90.05102040816325Q575.5816326530614 89.59620991253644 575.1457725947523 89.34985422740525Q574.7099125364433 89.10349854227405 574.0466472303209 89.10349854227405H570.1997084548107Z"/></svg></a>
+  <svg class="mid" viewBox="10 10 82 80" aria-hidden="true"><path fill="#fff" d="M10 10H92L84.35 28H30V41H79.9L72.2 59H30V72H65.6L58 90H10Z"/></svg>
+</header>
+<div class="acts"><button class="menu" aria-label="Open menu"><i></i></button></div>
+
+<main id="design">
+  <section class="hero ripple" id="home">
+    <div class="stage" id="stage">
+      <div class="fallback"><svg viewBox="10 10 82 80" aria-hidden="true"><defs><linearGradient id="chr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f5f8"/><stop offset=".45" stop-color="#9ea3ae"/><stop offset=".55" stop-color="#5b606c"/><stop offset="1" stop-color="#d7dae1"/></linearGradient></defs></svg><p class="g">Happenstance<br>Business Studio<br>Perfume trade<br>Eufora Silver</p></div>
+    </div>
+    <p class="say">The parent company behind <b>Happenstance Outlets in Kerala</b>, <b>Eufora</b>, <b>Eminent Business Studio</b> and a growing family of businesses.</p>
+    <div class="badge"><span>Parent of<b>4</b>ventures</span></div>
+  </section>
+
+  <section class="band dark ripple word" id="word">
+    <p class="slot">A word from the founders</p>
+    <div class="portrait">
+      <span class="slot">Group photo of the four founders goes here</span>
+      <svg class="sig" viewBox="0 0 600 340" aria-hidden="true"><path d="M60 240c40-60 70-150 100-170s10 120-10 160 60-90 90-110-10 90 10 100 50-70 70-80 0 60 20 60 40-40 60-50 10 30 30 30 50-60 80-60-30 60-10 60 60-30 90-40"/></svg>
+    </div>
+    <div class="mq" aria-hidden="true"><span class="s">One group, many businesses &nbsp; One group, many businesses &nbsp;</span><span class="s">One group, many businesses &nbsp; One group, many businesses &nbsp;</span></div>
+    <div class="mq r g" aria-hidden="true"><span>Four founders. One story. &nbsp; Four founders. One story. &nbsp;</span><span>Four founders. One story. &nbsp; Four founders. One story. &nbsp;</span></div>
+    <h2 class="stmt g"><span class="s">Building</span> brands, <span class="s">backing</span> businesses, bringing it all <span class="s">under one roof.</span></h2>
+  </section>
+
+  <section class="band ripple" id="moments">
+    <div class="wrap gal">
+      <figure class="ph p1"><figcaption>Happenstance outlet, Kochi</figcaption><div><svg viewBox="0 0 64 64" fill="none" stroke-width="2"><path d="M8 44V28c0-4 2-6 6-6 2 6 8 8 14 8 8 3 18 4 24 7 4 2 6 5 6 7z"/><path d="M8 44h50v4a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2zM22 29l3-4M29 31l3-4"/></svg><em>Photo slot</em></div></figure>
+      <figure class="ph p2"><figcaption>Eufora collection shoot</figcaption><div><svg viewBox="0 0 64 64" fill="none" stroke-width="2"><circle cx="32" cy="38" r="16"/><path d="M26 22l6-10 6 10M24 22h16"/></svg><em>Photo slot</em></div></figure>
+      <figure class="ph p3"><figcaption>Eminent Business Studio, team day</figcaption><div><svg viewBox="0 0 64 64" fill="none" stroke-width="2"><rect x="8" y="12" width="48" height="34" rx="3"/><path d="M8 20h48M18 38l8-8 6 5 12-11M24 54h16M32 46v8"/></svg><em>Photo slot</em></div></figure>
+      <figure class="ph p4"><figcaption>Perfume trade</figcaption><div><svg viewBox="0 0 64 64" fill="none" stroke-width="2"><path d="M26 6h12v8H26zM24 14h16v8l4 6v26a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V28l4-6z"/><path d="M20 36h24"/></svg><em>Photo slot</em></div></figure>
+      <p class="gq">Every venture has its own story. Eminent is the one behind all of them.</p>
+    </div>
+  </section>
+
+  <section class="split" aria-label="Explore">
+    <a class="a1" href="#ventures"><svg class="big" viewBox="10 10 82 80" fill="none" stroke-width=".6"><path d="M10 10H92L84.35 28H30V41H79.9L72.2 59H30V72H65.6L58 90H10Z"/></svg><h3 class="g"><span class="s">Our</span>Ventures</h3><p>Every business in the group, from franchise outlets to silver jewellery.</p></a>
+    <a class="a2" href="#expertise"><svg class="big" viewBox="10 10 82 80" fill="none" stroke-width=".6"><path d="M10 10H92L84.35 28H30V41H79.9L72.2 59H30V72H65.6L58 90H10Z"/></svg><h3 class="g"><span class="s">Our</span>Expertise</h3><p>What the founders know how to build, run and grow.</p></a>
+  </section>
+
+  <section class="band dark" id="ventures">
+    <div class="wrap">
+      <div class="vhead">
+        <h2 class="h2 g"><span class="s">The</span> Ventures</h2>
+        <div class="chips" role="group" aria-label="Filter ventures" id="chips"></div>
+      </div>
+      <div class="vgrid" id="vgrid"></div>
+    </div>
+  </section>
+
+  <section class="tl" id="timeline">
+    <div class="pin ripple">
+      <div class="hd">
+        <h2 class="h2 g"><span class="s">How we</span> grew</h2>
+        <p class="lede">Every venture started in 2026.</p>
+      </div>
+      <div class="track" id="track"></div>
+      <div class="bar"><i id="barfill"></i></div>
+    </div>
+  </section>
+
+  <section class="band exp" id="expertise">
+    <div class="wrap">
+      <h2 class="h2 g"><span class="s">What we</span> know</h2>
+      <div class="rows" id="rows"></div>
+    </div>
+  </section>
+
+  <section class="band ripple" id="founders">
+    <div class="wrap">
+      <h2 class="h2 g"><span class="s">The</span> Founders</h2>
+      <p class="lede">Four people, one group. Portraits go into these cards once you send them.</p>
+      <div class="fan" id="fan"></div>
+      <div class="fnav"><button type="button" id="fprev" aria-label="Previous founder">‹</button><button type="button" id="fnext" aria-label="Next founder">›</button></div>
+      <div class="fdet" id="fdet" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="vpage ripple" id="vpage" aria-live="polite"><div class="wrap vp-in"></div></section>
+
+  <footer class="foot" id="contact">
+    <div class="fpanel">
+      <h2 class="fbig g">Always <span class="s">building</span><br>what's <span class="s">next.</span></h2>
+      <svg class="fmark" viewBox="10 10 82 80" aria-hidden="true"><path fill="url(#chr)" d="M10 10H92L84.35 28H30V41H79.9L72.2 59H30V72H65.6L58 90H10Z"/></svg>
+      <div class="fcols">
+        <div><h5>Pages</h5><a href="#home">Home</a><a href="#ventures">Ventures</a><a href="#timeline">Timeline</a><a href="#expertise">Expertise</a><a href="#founders">Founders</a></div>
+        <div><h5>Ventures</h5><a href="#v/happenstance">Happenstance Outlets</a><a href="#v/eufora">Eufora Silver</a><a href="#v/studio">Business Studio</a><a href="#v/perfume">Perfume trade</a></div>
+        <div><h5>Talk to us</h5><a class="pill" href="#contact">Business enquiries</a><span style="margin-top:12px;text-transform:none;font-weight:400;font-size:14px">Email, phone and address go here</span></div>
+      </div>
+      <div class="brands" aria-hidden="true" id="brands"></div>
+      <div class="legal"><span>© 2026 Eminent Global Enterprises LLP</span><span>Privacy · Terms</span></div>
+    </div>
+  </footer>
+</main>
+
+<article id="proposal">
+  <div class="doc">
+    <p class="slot">Design proposal · for approval</p>
+    <h1 class="g">Eminent Global <span class="s" style="color:var(--cobalt)">website</span></h1>
+    <p class="lead">One long, 3D scrolling page built on the same structure as landonorris.com: the business names fly in as black 3D letters and drift as a collage in the hero, the ventures replace the helmet hall, the founders replace the social cards, and a scroll-driven timeline tells how the group grew. Recommended build: Next.js, React Three Fiber and GSAP on Vercel. About six weeks from content sign-off.</p>
+
+    <h2 class="g">Starter identity</h2>
+    <div class="idrow">
+      <div class="idbox"><h3>Mark</h3><svg viewBox="10 10 82 80" style="width:66px;display:block;margin:6px 0 12px"><path fill="#111216" d="M10 10H92L84.35 28H30V41H79.9L72.2 59H30V72H65.6L58 90H10Z"/></svg><p class="slot" style="margin:0">Ramp: a solid E whose three arms end on one rising slope, a group that keeps climbing. Chosen 3 Dec 2026. In 3D it is cast in polished silver, a nod to Eufora.</p></div>
+      <div class="idbox"><h3>Colour</h3><div class="sw2"><div style="background:#2f3bff;color:#fff">Cobalt</div><div style="background:#111216;color:#e9e6df">Ink</div><div style="background:#e9e6df">Stone</div><div style="background:linear-gradient(135deg,#f4f5f8,#8d929c)">Silver</div></div><p class="slot" style="margin:10px 0 0">Cobalt plays the role lime plays on the reference: the preloader, the Enquire button, whole panels. Blue reads as trustworthy to investors without being corporate navy.</p></div>
+      <div class="idbox"><h3>Type</h3><p style="margin:0;font-family:var(--serif);font-size:30px;line-height:1">Instrument Serif</p><p class="g" style="margin:4px 0 10px;font-size:20px">Archivo Expanded</p><p class="slot" style="margin:0">The same serif-plus-heavy-sans mix as the reference, set in two free Google fonts we can self-host.</p></div>
+    </div>
+
+    <h2 class="g">Page structure</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Section</th><th>On the reference</th><th>For Eminent</th><th>Motion</th></tr></thead>
+      <tbody>
+        <tr><td><b>Preloader</b></td><td>Lime screen, animated mark</td><td>Cobalt screen; the E builds itself arm by arm</td><td>Arms slide in, screen wipes up</td></tr>
+        <tr><td><b>Hero</b></td><td>3D head and helmet, contour lines</td><td>The four business names as black 3D letters, flying in as fragments on load, then drifting as a tilted collage over contour lines, "parent of 4 ventures" badge</td><td>Letters fly in from random directions on load; words drift and shift with the cursor; scroll lifts them at different speeds</td></tr>
+        <tr><td><b>Founders' word</b></td><td>Signature over photo, quote marquee</td><td>Four founders' signatures drawn over their group photo, two-row marquee</td><td>Signatures draw on entry; rows scroll in opposite directions</td></tr>
+        <tr><td><b>Statement</b></td><td>Mixed serif and sans manifesto</td><td>"Building brands, backing businesses, bringing it all under one roof"</td><td>Words rise in line by line</td></tr>
+        <tr><td><b>Moments</b></td><td>Scattered photo gallery</td><td>Outlet, product and team photos with place and year</td><td>Parallax at different speeds</td></tr>
+        <tr><td><b>Split</b></td><td>On Track / Off Track</td><td>Our Ventures / Our Expertise</td><td>Hovered panel widens</td></tr>
+        <tr><td><b>Ventures</b></td><td>Helmets Hall of Fame</td><td>Grid of every business, each with its own 3D object, filterable</td><td>Objects rotate on hover; filter re-flows the grid</td></tr>
+        <tr><td><b>Timeline</b></td><td>Season-by-season story</td><td>Year-by-year horizontal track ending in today's numbers</td><td>Pinned; scroll moves it sideways. On phones it becomes a vertical list</td></tr>
+        <tr><td><b>Expertise</b></td><td>Partners strip</td><td>Full cobalt band of capabilities</td><td>Rows slide and reveal detail on hover</td></tr>
+        <tr><td><b>Founders</b></td><td>Fanned social cards</td><td>Four fanned founder cards; picking one shows role and expertise</td><td>Cards fan out and straighten when picked. On phones they become a swipe row</td></tr>
+        <tr><td><b>Footer</b></td><td>Dark notched panel, 3D helmet</td><td>"Always building what's next", silver E, ventures marquee, enquiries</td><td>E rises into view</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 class="g">Tech stack</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Layer</th><th>Choice</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><b>Framework</b></td><td>Next.js (App Router) + TypeScript</td><td>Fast first load, good SEO, and room to add pages per venture later</td></tr>
+        <tr><td><b>3D</b></td><td>Three.js through React Three Fiber + Drei</td><td>The same family of tools behind award-winning 3D sites. Models made in Blender, exported as compressed glTF</td></tr>
+        <tr><td><b>Animation</b></td><td>GSAP + ScrollTrigger, Lenis smooth scroll</td><td>Scroll-pinned timeline, signature drawing, text reveals. GSAP and its plugins are free to use</td></tr>
+        <tr><td><b>Styling</b></td><td>Tailwind CSS with design tokens</td><td>Colours and type from the identity live in one place</td></tr>
+        <tr><td><b>Content</b></td><td>Typed content files now; optional Sanity CMS later</td><td>Adding a venture or a year means adding one entry, with no redesign</td></tr>
+        <tr><td><b>Hosting</b></td><td>Vercel (Cloudflare Pages as a free alternative)</td><td>Global CDN, preview links for every change</td></tr>
+        <tr><td><b>Fonts and analytics</b></td><td>Self-hosted fonts, Vercel Analytics or GA4</td><td>No layout jump while fonts load; privacy-friendly stats</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Mobile and performance.</b> Phones get a lighter 3D model and a reduced number of effects. If 3D can't run, the page falls back to a still image of the E. Animation is turned off for visitors who ask for reduced motion. Targets: main content visible in under 2.5 seconds on 4G, 3D files under 1.5 MB.</p>
+
+    <h2 class="g">Plan</h2>
+    <div class="phase">
+      <div><b>Week 1</b>Identity and content sign-off</div>
+      <div><b>Weeks 2–3</b>3D models, hero and core sections</div>
+      <div><b>Weeks 3–5</b>Ventures, timeline, founders, footer</div>
+      <div><b>Week 6</b>Phone testing, speed, launch</div>
+    </div>
+
+    <h2 class="g">What I need from you</h2>
+    <ul class="ask">
+      <li>Approval of this structure and the cobalt identity, or a different colour if you prefer.</li>
+      <li>Job titles for Aadil and Faizal, if they use one.</li>
+      <li>Start year (and month, if known) for each business, plus the numbers you're happy to show.</li>
+      <li>Which ventures have their own website to link to.</li>
+      <li>Domain, contact email, phone and address.</li>
+      <li>Photos when the shoot happens. Until then the site uses the 3D objects and colour panels you see in the design view.</li>
+    </ul>
+  </div>
+</article>
+
+<nav class="sw" aria-label="Switch view"><a href="#home" id="tDesign" aria-current="page">Homepage design</a><a href="#proposal" id="tProp">Proposal &amp; tech stack</a></nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+// flowing contour lines for .ripple sections: iso-lines of a noise terrain stretched along the Ramp logo's slope and flowing up it (WebGL2; a still frame when reduced motion is on)
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FS=`#version 300 es
+precision highp float;uniform vec2 o;uniform float t,dpr;uniform vec4 c,k;out vec4 f;
+vec3 pm(vec3 x){return mod(((x*34.)+1.)*x,289.);}
+float sn(vec2 v){const vec4 C=vec4(.211324865,.366025404,-.577350269,.024390244);vec2 i=floor(v+dot(v,C.yy)),x0=v-i+dot(i,C.xx),i1=x0.x>x0.y?vec2(1,0):vec2(0,1);vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;i=mod(i,289.);vec3 p=pm(pm(i.y+vec3(0,i1.y,1))+i.x+vec3(0,i1.x,1));vec3 m=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.);m*=m;m*=m;vec3 x=2.*fract(p*C.www)-1.,h=abs(x)-.5,a0=x-floor(x+.5);m*=1.79284291-.85373473*(a0*a0+h*h);vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;return 130.*dot(m,g);}
+void main(){vec2 p=(gl_FragCoord.xy/dpr+o)*.001,r=vec2(.39,.92);p=vec2(dot(p,r)*.7-t*.04,dot(p,vec2(r.y,-r.x)));float v=(sn(p*1.3+vec2(0,t*.012))+.35*sn(p*1.8-vec2(t*.03,t*.02)))*3.4;float d=abs(fract(v+.5)-.5),w=fwidth(v);f=(floor(v+.5)==1.?k:c)*(1.-smoothstep(w*.6,w*1.6,d));}`;
+const flows=[];
+document.querySelectorAll('.ripple').forEach((el,n)=>{
+  const cv=document.createElement('canvas');cv.className='flow';cv.setAttribute('aria-hidden','true');
+  const gl=cv.getContext('webgl2',{premultipliedAlpha:true,antialias:false});if(!gl)return;
+  el.prepend(cv);
+  const sh=(type,src)=>{const x=gl.createShader(type);gl.shaderSource(x,src);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0,1);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  const U=k=>gl.getUniformLocation(pr,k),dark=el.classList.contains('dark');
+  gl.uniform4fv(U('c'),dark?[233/255*.12,230/255*.12,223/255*.12,.12]:[17/255*.14,18/255*.14,22/255*.14,.14]);
+  gl.uniform4fv(U('k'),dark?[138/255*.38,145/255*.38,1*.38,.38]:[47/255*.5,59/255*.5,1*.5,.5]); // one cobalt contour: the Eminent accent the reference doesn't have
+  gl.uniform2f(U('o'),n*900,n*530); // each section gets its own patch of terrain
+  flows.push({el,cv,gl,t:U('t'),dpr:U('dpr'),on:false});
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const F=flows.find(f=>f.el===e.target);if(F)F.on=e.isIntersecting}));
+flows.forEach(F=>io.observe(F.el));
+const draw=now=>{for(const F of flows){if(!F.on&&F.done)continue;const d=Math.min(devicePixelRatio,1.5),w=Math.round(F.el.clientWidth*d),h=Math.round(F.el.clientHeight*d);
+  if(F.cv.width!==w||F.cv.height!==h){F.cv.width=w;F.cv.height=h;F.gl.viewport(0,0,w,h)}
+  F.gl.uniform1f(F.t,still?40:now/1000+40);F.gl.uniform1f(F.dpr,d);F.gl.drawArrays(F.gl.TRIANGLES,0,3);F.done=1}
+  if(!still)requestAnimationFrame(draw)};
+requestAnimationFrame(draw);
+if(still)addEventListener('resize',()=>{flows.forEach(F=>F.done=0);requestAnimationFrame(draw)});
+}
+{
+const I={
+shoe:'<path d="M8 44V28c0-4 2-6 6-6 2 6 8 8 14 8 8 3 18 4 24 7 4 2 6 5 6 7z"/><path d="M8 44h50v4a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2zM22 29l3-4M29 31l3-4"/>',
+screen:'<rect x="8" y="12" width="48" height="34" rx="3"/><path d="M8 20h48M18 38l8-8 6 5 12-11M24 54h16M32 46v8"/>',
+bottle:'<path d="M26 6h12v8H26zM24 14h16v8l4 6v26a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V28l4-6z"/><path d="M20 36h24"/>',
+ring:'<circle cx="32" cy="38" r="16"/><path d="M26 22l6-10 6 10M24 22h16"/>',
+plus:'<circle cx="32" cy="32" r="22"/><path d="M32 22v20M22 32h20"/>'
+};
+const svg=(k,w)=>'<svg viewBox="0 0 64 64" fill="none" stroke-width="'+(w||1.6)+'" aria-hidden="true">'+I[k]+'</svg>';
+const V=[
+{id:'happenstance',n:'Happenstance Outlets',c:'Franchisee outlets of Happenstance footwear',l:'Kochi · Calicut. Soon: Kottayam, Trivandrum, Triprayar Y Mall',k:'shoe',g:'retail',y:2026},
+{id:'studio',n:'Eminent Business Studio',c:'Marketing agency',k:'screen',g:'svc',y:2026},
+{id:'perfume',n:'Perfume trade',c:'Import & distribution of Middle Eastern perfume brands',l:'In the pipeline, launching soon',k:'bottle',g:'brand',y:2026},
+{id:'eufora',n:'Eufora Silver',c:'Premium silver jewellery',l:'Launching soon',k:'ring',g:'brand',y:2026},
+{n:'In the pipeline',c:'More ventures coming',k:'plus',g:'all',y:'Next',wide:1}
+];
+const SOON='Coming soon';
+const D={
+happenstance:{about:'Happenstance is a comfort footwear brand from Kerala. Eminent owns and runs franchisee outlets of the brand across the state.',facts:[['Brand','Happenstance footwear'],['Open','Kochi, Calicut'],['Coming soon','Kottayam, Trivandrum, Triprayar Y Mall'],['Started','2026']],
+ blocks:[{t:['The','brand'],k:'list',items:[['Comfort footwear','Sandals, casual shoes, formal shoes and kids\' footwear.'],['Made in Kerala','By Happenstance Global, Thalassery. Launched in 2019.'],['Built for comfort','In-house materials such as Knitfit, Fluffium and Shocksorb.']],note:'Brand details from happenstance.com.'},
+ {t:['Our','outlets'],k:'places',items:[['Kochi','Open'],['Calicut','Open'],['Kottayam',SOON],['Trivandrum',SOON],['Triprayar Y Mall',SOON]]},
+ {t:['The','numbers'],k:'stats',items:[['2','outlets open'],['3','opening soon'],['5','outlets in Kerala'],['2026','first outlet']]},
+ {t:['Milestones',''],k:'steps',items:[['2026','Kochi outlet opens'],['2026','Calicut outlet opens'],[SOON,'Kottayam, Trivandrum and Triprayar Y Mall']]}]},
+studio:{about:'Eminent Business Studio is the group\'s marketing agency. We grow brands with performance marketing, SEO, social media, websites, content and influencers.',facts:[['Venture','Marketing agency'],['Clients','ScentYes, Happenstance outlets'],['Best result','3x+ sales in 6 months'],['Started','2026']],
+ blocks:[{t:['What we','do'],k:'list',items:[['Performance marketing','Google Ads and Meta Ads, tracked to sales.'],['SEO','Getting found on search.'],['Social media handling','Running brand pages day to day.'],['Website development','Building and optimising websites.'],['Content creation','Photo, video and social content.'],['Influencer marketing','Campaigns with creators.']]},
+ {t:['Our','clients'],k:'list',items:[['ScentYes','Our first client. A Middle Eastern perfume store in Kochi, selling across India. We built their website and run all their marketing. scentyes.com'],['Happenstance outlets','The group\'s own Happenstance footwear stores in Kerala.']]},
+ {t:['Results','achieved'],k:'stats',items:[['3x+','ScentYes sales growth'],['6','months to get there'],['~20','return on ad spend (ROAS)'],['2','clients']],note:'ROAS: sales earned for every rupee spent on ads.'},
+ {t:['ScentYes','growth'],k:'charts',items:[{h:'Sales in 6 months',sub:'Indexed: sales before we started = 1x',max:3,bars:[['Before',1,'1x'],['After 6 months',3,'3x+']]},{h:'Return on ad spend',sub:'Sales earned for every ₹1 of ads',max:20,bars:[['Ad spend',1,'₹1'],['Sales',20,'~₹20']]}],note:'Built from the two figures we have. Send monthly sales and the chart can show the full curve.'},
+ {t:['Case','studies'],k:'cases',items:[['ScentYes','Online perfume store',[['The client','A Kochi store selling Middle Eastern perfumes across India.'],['What we did','Everything: website development and optimisation, performance marketing (Google and Meta ads), SEO, social media handling, content creation and influencer marketing.'],['Result','Sales up 3x+ within 6 months, at a ROAS of about 20.']]],['Happenstance outlets','Footwear franchise stores',[['The client','The group\'s Happenstance footwear outlets in Kerala.'],['What we did','Content creation, performance marketing and influencer marketing.'],['Goal','Making the stores known in their markets.']]]]},
+ {t:['Milestones',''],k:'steps',items:[['2026','Eminent Business Studio starts'],['2026','ScentYes comes on as our first client'],['2026','Happenstance outlets come on as clients'],['2026','ScentYes sales up 3x+ in 6 months']]}]},
+perfume:{about:'Eminent is setting up to import famous perfumes under Middle Eastern brands and act as their distribution channel. Talks are under way, and it will be fully running soon.',facts:[['Venture','Import & distribution'],['Brands','Middle Eastern perfume houses'],['Status','In discussion'],['Started','2026']],
+ blocks:[{t:['What we','do'],k:'list',items:[['Import','Bringing in famous perfumes under Middle Eastern brands.'],['Distribution','Acting as the distribution channel for these brands.'],['Status','Under discussion, soon fully running.']]},
+ {t:['Milestones',''],k:'steps',items:[['2026','Venture starts, talks with brands begin'],[SOON,'Fully running']]}]},
+eufora:{about:'Eufora Silver is a premium silver jewellery brand for men and women: lightweight, unique pieces. Launching soon.',facts:[['Venture','Own brand'],['Category','Premium silver jewellery'],['For','Men and women'],['Launch','Coming soon']],
+ blocks:[{t:['What makes','it'],k:'list',items:[['Premium','Silver jewellery made to a high standard.'],['Lightweight','Easy to wear every day.'],['Unique','Designs you won\'t see everywhere.']]},
+ {t:['The','collections'],k:'photos',n:3,note:'Collection photos after the shoot.'},
+ {t:['Where to','buy'],k:'list',items:[['Online','Link at launch'],['In store','Stockists at launch']]},
+ {t:['Milestones',''],k:'steps',items:[['2026','Eufora Silver starts'],[SOON,'Launch']]}]}
+};
+// touch screens have no hover, so items light up as they pass the middle of the screen; charts start once seen
+const sio=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target.classList;if(c.contains('vp-chart')){if(e.isIntersecting)c.add('in')}else c.toggle('in',e.isIntersecting)}),{rootMargin:'-42% 0px -42% 0px'});
+const head=t=>'<h2 class="vp-h g"><span class="s">'+t[0]+'</span> '+t[1]+'</h2>';
+const block=b=>'<div class="vp-b">'+head(b.t)+(
+ b.k==='places'?'<div class="vp-grid">'+b.items.map(x=>'<div class="vp-card"><b>'+x[0]+'</b><span class="pill2'+(x[1]==='Open'?' on':'')+'">'+x[1]+'</span></div>').join('')+'</div>':
+ b.k==='list'?'<div class="vp-grid">'+b.items.map(x=>'<div class="vp-card"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div>':
+ b.k==='stats'?'<div class="nums vp-nums">'+b.items.map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div>':
+  b.k==='charts'?'<div class="vp-charts">'+b.items.map(c=>'<figure class="vp-chart"><figcaption><b>'+c.h+'</b><span>'+c.sub+'</span></figcaption>'+c.bars.map((x,i)=>'<div class="cbar'+(i?' on':'')+'"><span>'+x[0]+'</span><i style="--w:'+x[1]/c.max+'"></i><b>'+x[2]+'</b></div>').join('')+'</figure>').join('')+'</div>':
+ b.k==='photos'?'<div class="vp-logos vp-ph">'+Array(b.n).fill('<div>Photo slot</div>').join('')+'</div>':
+ b.k==='cases'?'<div class="vp-grid">'+b.items.map(c=>'<div class="vp-card vp-case"><small>'+c[1]+'</small><b>'+c[0]+'</b><dl>'+c[2].map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('')+'</dl></div>').join('')+'</div>':
+ '<ol class="vp-steps">'+b.items.map(x=>'<li><small>'+x[0]+'</small><b>'+x[1]+'</b></li>').join('')+'</ol>')+
+ (b.note?'<p class="slot">'+b.note+'</p>':'')+'</div>';
+const vpage=document.getElementById('vpage'),VL=V.filter(v=>v.id);
+const showV=id=>{const v=VL.find(x=>x.id===id),d=D[id];if(!v)return false;const nx=VL[(VL.indexOf(v)+1)%VL.length];
+ vpage.querySelector('.vp-in').innerHTML='<a class="vp-back" href="#ventures">← All ventures</a>'+
+ '<div class="vp-top"><div><p class="slot">'+v.c+'</p><h1 class="h2 g">'+v.n+'</h1><p class="lede">'+d.about+'</p></div><div class="vp-obj">'+svg(v.k,1.2)+'</div></div>'+
+ '<dl class="vp-facts">'+d.facts.map(f=>'<div><dt>'+f[0]+'</dt><dd>'+f[1]+'</dd></div>').join('')+'</dl>'+
+ d.blocks.map(block).join('')+
+ '<a class="vp-next" href="#v/'+nx.id+'"><small>Next venture</small><span class="g">'+nx.n+' →</span></a>';
+ vpage.querySelectorAll('.vp-chart').forEach(e=>sio.observe(e));
+ document.title=v.n+' · Eminent Global Enterprises';return true};
+const G=[['all','All'],['retail','Retail & franchise'],['svc','Services'],['brand','Brands & trade']];
+const chips=document.getElementById('chips'),grid=document.getElementById('vgrid');
+chips.innerHTML=G.map((g,i)=>'<button class="chip" type="button" data-g="'+g[0]+'" aria-pressed="'+(i?'false':'true')+'">'+g[1]+'</button>').join('');
+grid.innerHTML=V.map(v=>'<'+(v.id?'a href="#v/'+v.id+'"':'article')+' class="v'+(v.wide?' wide':'')+'" data-g="'+v.g+'"><div class="obj">'+svg(v.k)+'</div><div class="meta"><div><h4>'+v.n+'</h4><small>'+v.c+'</small>'+(v.l?'<small class="loc">'+v.l+'</small>':'')+'</div><span class="yr">'+v.y+'</span></div></'+(v.id?'a':'article')+'>').join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));const g=b.dataset.g;grid.querySelectorAll('.v').forEach(v=>{v.hidden=!(g==='all'||v.dataset.g===g||v.dataset.g==='all')})});
+
+const years=[...new Set(V.filter(v=>typeof v.y==='number').map(v=>v.y))].sort();
+const track=document.getElementById('track');
+track.innerHTML=years.map(y=>'<div class="yr-col"><div class="y g">'+y+'</div><ul>'+V.filter(v=>v.y===y).map(v=>'<li>'+v.n+'<span>'+v.c+'</span></li>').join('')+'</ul></div>').join('')+
+'<div class="yr-col now"><div class="y g">Today</div><div class="nums"><div><b>4</b><span>ventures in the group</span></div><div><b>4</b><span>founders</span></div><div><b>2</b><span>Happenstance outlets</span></div><div><b>3</b><span>outlets opening soon</span></div></div></div>';
+
+const E=[
+['Franchise operations','Opening and running outlets to a brand standard, from site to staff.'],
+['Brand building','Creating brands from a name to a shelf, like Eufora.'],
+['Digital marketing','Performance marketing, SEO, social media, websites, content and influencers through Eminent Business Studio.'],
+['Trade & distribution','Importing famous Middle Eastern perfume brands and acting as their distribution channel.']
+];
+document.getElementById('rows').innerHTML=E.map(e=>'<div class="row"><h3 class="g">'+e[0]+'</h3><p>'+e[1]+'</p></div>').join('');
+
+const F=[['Aadil Kather','Co-founder',['Handles the creative side of the group','Coordinating the upcoming businesses']],
+['Mohammed Faizal','Co-founder',['Business development','Partner coordination','Consultations','Business acquisitions']],
+['Shamil Rahiman','Co-founder & CFO',['HR, accounts and finance','Content creation','On-site operations and setups','Administration']],
+['Vishnu Surendran','Co-founder, CTO & COO',['Day-to-day operation of the outlets and other ventures','Technology: websites and software','Tech consultations']]].map(([n,r,x])=>({n,r,x}));
+const fan=document.getElementById('fan'),det=document.getElementById('fdet');
+const rot=[-12,-4,4,12],off=[-255,-85,85,255];
+fan.innerHTML=F.map((f,i)=>'<button class="fc" type="button" data-i="'+i+'" aria-pressed="false"><div class="face"><svg viewBox="10 10 82 80"><path fill="#e9e6df" d="M10 10H92L84.35 28H30V41H79.9L72.2 59H30V72H65.6L58 90H10Z"/></svg><span>Portrait</span></div><h4>'+f.n+'</h4><p>'+f.r+'</p><span class="fx">'+f.x.map(x=>'<span>'+x+'</span>').join('')+'</span></button>').join('');
+const cards=[...fan.querySelectorAll('.fc')];
+let cur=0;
+const place=()=>{cards.forEach((c,i)=>{const on=i===cur;c.setAttribute('aria-pressed',on);c.style.zIndex=on?5:4-Math.abs(i-cur);c.style.transform=on?'translateX('+off[i]*0.6+'px) translateY(-14px) rotate(0deg) scale(1.04)':'translateX('+off[i]+'px) translateY('+Math.abs(rot[i])*1.6+'px) rotate('+rot[i]+'deg)'});const f=F[cur];det.innerHTML='<div><h3 class="g">'+f.n+'</h3><p class="slot">'+f.r+' at Eminent Global Enterprises</p></div><div><ul>'+f.x.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'};
+const pick=i=>{cur=(i+4)%4;place();if(innerWidth<=700)cards[cur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
+fan.addEventListener('click',e=>{const c=e.target.closest('.fc');if(c)pick(+c.dataset.i)});
+fan.addEventListener('keydown',e=>{if(e.key==='ArrowRight')pick(cur+1);if(e.key==='ArrowLeft')pick(cur-1)});
+document.getElementById('fprev').onclick=()=>pick(cur-1);
+document.getElementById('fnext').onclick=()=>pick(cur+1);
+place();
+
+const bn=V.map(v=>v.n).join('<i>✦</i>');
+document.getElementById('brands').innerHTML='<span class="g">'+bn+'<i>✦</i></span><span class="g">'+bn+'<i>✦</i></span>';
+
+const tl=document.getElementById('timeline'),fill=document.getElementById('barfill');
+const sizeTl=()=>{if(innerWidth>900){const extra=track.scrollWidth-innerWidth+80;tl.style.height=(innerHeight+Math.max(extra,0))+'px'}else{tl.style.height='auto';track.style.transform=''}};
+const onScroll=()=>{if(innerWidth<=900)return;const r=tl.getBoundingClientRect();const total=tl.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,-r.top/Math.max(total,1)));track.style.transform='translateX('+(-p*Math.max(0,track.scrollWidth-innerWidth+80))+'px)';fill.style.width=(p*100)+'%'};
+addEventListener('scroll',onScroll,{passive:true});
+const ro=new ResizeObserver(()=>{sizeTl();onScroll()});ro.observe(document.body);
+
+const word=document.getElementById('word');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){word.classList.add('play');io.disconnect()}})},{threshold:.35});io.observe(word);
+
+const tD=document.getElementById('tDesign'),tP=document.getElementById('tProp');
+const DT=document.title;
+const route=()=>{const h=location.hash,p=h==='#proposal',vp=h.startsWith('#v/')&&showV(h.slice(3));document.body.classList.toggle('prop',p);document.body.classList.toggle('vp',!!vp);if(!vp)document.title=DT;
+ tP.setAttribute('aria-current',p?'page':'false');tD.setAttribute('aria-current',p?'false':'page');
+ if(p||vp)scrollTo({top:0,behavior:'instant'});else{const t=h.length>1&&document.getElementById(h.slice(1));if(t)requestAnimationFrame(()=>t.scrollIntoView({behavior:'instant'}))}};
+addEventListener('hashchange',route);route();
+
+const stage=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// founders' word marquee runs faster while the page scrolls, then eases back to its own pace
+{const an=[...document.querySelectorAll('.mq span')].flatMap(e=>e.getAnimations());let y=scrollY,v=0;
+const f=()=>{v+=(Math.abs(scrollY-y)-v)*.1;y=scrollY;an.forEach(a=>a.playbackRate=1+Math.min(v*.3,10));requestAnimationFrame(f)};if(!reduce&&an.length)requestAnimationFrame(f)}
+if(matchMedia('(hover:none)').matches)document.querySelectorAll('.v,.row,.yr-col').forEach(e=>sio.observe(e));
+// phones: founder cards slide up once as they scroll into view
+{const fio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');fio.unobserve(e.target)}}),{threshold:.2});cards.forEach(c=>fio.observe(c))}
+try{
+  if(!window.THREE)throw 0;
+  const T=THREE,cv=document.createElement('canvas');
+  const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  stage.appendChild(cv);
+  const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,100);cam.position.set(0,0,9);
+  const cc=document.createElement('canvas');cc.width=cc.height=128;const y=cc.getContext('2d');
+  // business names as black 3D letters (brand font outlines from proposal/build_words.py): on load each letter flies in
+  // from a random direction and lands in its word, then the words drift as a collage
+  const GL={"A":["M0.022 0 0.515 1.002H0.845L1.338 0H1.017L0.941 0.161H0.403L0.328 0ZM0.502 0.378H0.842L0.75 0.582Q0.745 0.595 0.734 0.62Q0.724 0.645 0.713 0.674Q0.702 0.702 0.693 0.727Q0.683 0.751 0.679 0.763H0.668Q0.657 0.736 0.643 0.701Q0.629 0.667 0.616 0.634Q0.603 0.601 0.594 0.581Z",1.36],"B":["M0.123 0V1.002H0.947Q1.029 1.002 1.095 0.971Q1.16 0.94 1.199 0.884Q1.237 0.829 1.237 0.755Q1.237 0.69 1.214 0.643Q1.19 0.596 1.151 0.567Q1.111 0.538 1.063 0.524V0.518Q1.119 0.506 1.165 0.476Q1.21 0.446 1.236 0.395Q1.263 0.344 1.263 0.271Q1.263 0.185 1.221 0.124Q1.18 0.064 1.109 0.032Q1.039 0 0.952 0ZM0.42 0.211H0.853Q0.899 0.211 0.929 0.237Q0.958 0.262 0.958 0.315Q0.958 0.342 0.946 0.365Q0.933 0.387 0.908 0.399Q0.884 0.411 0.849 0.411H0.42ZM0.42 0.606H0.828Q0.862 0.606 0.885 0.619Q0.909 0.631 0.921 0.653Q0.934 0.675 0.934 0.706Q0.934 0.748 0.905 0.773Q0.876 0.798 0.832 0.798H0.42Z",1.332],"C":["M0.711 -0.017Q0.5 -0.017 0.36 0.042Q0.22 0.101 0.15 0.216Q0.08 0.332 0.08 0.501Q0.08 0.75 0.242 0.885Q0.403 1.02 0.711 1.02Q0.884 1.02 1.015 0.968Q1.146 0.916 1.219 0.822Q1.293 0.729 1.293 0.601H1.004Q1.004 0.663 0.967 0.707Q0.929 0.752 0.863 0.776Q0.796 0.8 0.706 0.8Q0.602 0.8 0.531 0.765Q0.459 0.729 0.422 0.667Q0.385 0.604 0.385 0.52V0.484Q0.385 0.402 0.422 0.338Q0.459 0.274 0.53 0.238Q0.601 0.202 0.703 0.202Q0.799 0.202 0.868 0.225Q0.937 0.248 0.975 0.292Q1.012 0.336 1.012 0.397H1.294Q1.294 0.273 1.223 0.179Q1.152 0.086 1.021 0.034Q0.891 -0.017 0.711 -0.017Z",1.373],"D":["M0.123 0V1.002H0.684Q0.869 1.002 1.003 0.944Q1.137 0.886 1.209 0.774Q1.28 0.662 1.28 0.501Q1.28 0.34 1.209 0.228Q1.137 0.116 1.003 0.058Q0.869 0 0.684 0ZM0.42 0.22H0.666Q0.736 0.22 0.792 0.238Q0.848 0.256 0.889 0.29Q0.93 0.324 0.953 0.373Q0.975 0.422 0.975 0.485V0.519Q0.975 0.582 0.953 0.63Q0.93 0.679 0.889 0.713Q0.848 0.747 0.792 0.764Q0.736 0.782 0.666 0.782H0.42Z",1.36],"E":["M0.123 0V1.002H1.168V0.782H0.421V0.614H1.075V0.401H0.421V0.22H1.18V0Z",1.258],"F":["M0.123 0V1.002H1.11V0.782H0.42V0.58H1.033V0.36H0.42V0Z",1.165],"H":["M0.123 0V1.002H0.42V0.629H1.022V1.002H1.318V0H1.022V0.39H0.42V0Z",1.442],"I":["M0.123 0V1.002H0.42V0Z",0.544],"L":["M0.123 0V1.002H0.42V0.239H1.064V0Z",1.099],"M":["M0.123 0V1.002H0.588L0.759 0.568Q0.77 0.54 0.784 0.5Q0.798 0.459 0.813 0.416Q0.827 0.373 0.838 0.34H0.848Q0.858 0.371 0.872 0.411Q0.886 0.452 0.9 0.494Q0.915 0.535 0.927 0.566L1.098 1.002H1.55V0H1.253V0.517Q1.253 0.548 1.254 0.586Q1.255 0.624 1.256 0.66Q1.258 0.697 1.258 0.724H1.247Q1.238 0.695 1.225 0.657Q1.212 0.619 1.199 0.582Q1.186 0.544 1.175 0.517L0.965 0H0.693L0.483 0.517Q0.468 0.556 0.454 0.595Q0.44 0.634 0.429 0.668Q0.419 0.702 0.411 0.724H0.4Q0.401 0.703 0.402 0.669Q0.403 0.635 0.403 0.596Q0.404 0.557 0.404 0.517V0Z",1.673],"N":["M0.123 0V1.002H0.389L0.908 0.535Q0.922 0.523 0.942 0.503Q0.963 0.482 0.986 0.46Q1.008 0.438 1.025 0.42H1.039Q1.038 0.446 1.037 0.486Q1.036 0.525 1.036 0.556V1.002H1.317V0H1.055L0.548 0.458Q0.513 0.488 0.475 0.526Q0.437 0.564 0.414 0.587H0.402Q0.403 0.567 0.403 0.525Q0.404 0.483 0.404 0.435V0Z",1.44],"O":["M0.737 -0.017Q0.536 -0.017 0.388 0.044Q0.24 0.106 0.16 0.222Q0.08 0.338 0.08 0.501Q0.08 0.665 0.16 0.781Q0.24 0.897 0.388 0.958Q0.536 1.02 0.737 1.02Q0.942 1.02 1.089 0.958Q1.236 0.897 1.316 0.781Q1.396 0.665 1.396 0.501Q1.396 0.338 1.316 0.222Q1.236 0.106 1.089 0.044Q0.942 -0.017 0.737 -0.017ZM0.738 0.202Q0.817 0.202 0.881 0.222Q0.946 0.241 0.993 0.278Q1.04 0.314 1.065 0.367Q1.091 0.42 1.091 0.485V0.52Q1.091 0.585 1.065 0.637Q1.04 0.69 0.993 0.726Q0.946 0.762 0.881 0.781Q0.817 0.8 0.738 0.8Q0.66 0.8 0.595 0.781Q0.53 0.762 0.483 0.726Q0.436 0.69 0.411 0.637Q0.386 0.585 0.386 0.52V0.485Q0.386 0.42 0.411 0.367Q0.436 0.314 0.483 0.278Q0.53 0.241 0.595 0.222Q0.66 0.202 0.738 0.202Z",1.477],"P":["M0.123 0V1.002H0.897Q0.995 1.002 1.069 0.959Q1.143 0.915 1.185 0.839Q1.226 0.762 1.226 0.662Q1.226 0.56 1.184 0.483Q1.142 0.405 1.067 0.362Q0.992 0.319 0.894 0.319H0.42V0ZM0.42 0.539H0.811Q0.877 0.539 0.911 0.57Q0.945 0.602 0.945 0.66Q0.945 0.7 0.93 0.727Q0.915 0.754 0.885 0.768Q0.855 0.782 0.811 0.782H0.42Z",1.255],"R":["M0.123 0V1.002H0.957Q1.067 1.002 1.139 0.957Q1.21 0.912 1.246 0.839Q1.282 0.765 1.282 0.679Q1.282 0.583 1.237 0.505Q1.192 0.427 1.101 0.382L1.306 0H0.971L0.805 0.333H0.42V0ZM0.42 0.553H0.861Q0.914 0.553 0.946 0.585Q0.978 0.617 0.978 0.67Q0.978 0.706 0.964 0.731Q0.949 0.756 0.923 0.769Q0.897 0.782 0.861 0.782H0.42Z",1.359],"S":["M0.658 -0.017Q0.536 -0.017 0.43 -0.003Q0.323 0.012 0.243 0.048Q0.164 0.085 0.118 0.15Q0.073 0.215 0.073 0.316Q0.073 0.319 0.073 0.324Q0.073 0.328 0.075 0.333H0.366Q0.364 0.327 0.364 0.321Q0.363 0.314 0.363 0.307Q0.363 0.263 0.397 0.237Q0.431 0.212 0.493 0.201Q0.555 0.191 0.636 0.191Q0.671 0.191 0.707 0.193Q0.743 0.195 0.776 0.2Q0.809 0.206 0.836 0.216Q0.863 0.226 0.878 0.241Q0.894 0.257 0.894 0.279Q0.894 0.311 0.861 0.329Q0.827 0.347 0.77 0.358Q0.713 0.369 0.642 0.378Q0.571 0.387 0.495 0.399Q0.419 0.411 0.348 0.432Q0.277 0.453 0.22 0.488Q0.163 0.523 0.13 0.578Q0.096 0.633 0.096 0.713Q0.096 0.792 0.137 0.85Q0.177 0.908 0.25 0.946Q0.322 0.983 0.421 1.002Q0.52 1.02 0.637 1.02Q0.756 1.02 0.853 1.001Q0.95 0.983 1.019 0.946Q1.089 0.909 1.126 0.852Q1.164 0.796 1.164 0.72V0.7H0.876V0.712Q0.876 0.742 0.85 0.766Q0.823 0.789 0.773 0.804Q0.723 0.818 0.651 0.818Q0.565 0.818 0.51 0.807Q0.454 0.796 0.428 0.778Q0.402 0.759 0.402 0.737Q0.402 0.707 0.435 0.69Q0.469 0.673 0.526 0.663Q0.583 0.653 0.654 0.644Q0.725 0.636 0.801 0.624Q0.877 0.612 0.948 0.592Q1.019 0.572 1.076 0.537Q1.133 0.502 1.166 0.449Q1.2 0.396 1.2 0.319Q1.2 0.198 1.13 0.124Q1.06 0.05 0.938 0.016Q0.816 -0.017 0.658 -0.017Z",1.264],"T":["M0.47 0V0.763H0.036V1.002H1.201V0.763H0.767V0Z",1.236],"U":["M0.705 -0.017Q0.507 -0.017 0.377 0.04Q0.247 0.098 0.183 0.208Q0.119 0.317 0.119 0.472V1.002H0.416V0.485Q0.416 0.351 0.492 0.277Q0.567 0.203 0.705 0.203Q0.844 0.203 0.92 0.277Q0.996 0.351 0.996 0.485V1.002H1.293V0.472Q1.293 0.317 1.228 0.208Q1.164 0.098 1.034 0.04Q0.904 -0.017 0.705 -0.017Z",1.411],"V":["M0.502 0 0.018 1.002H0.349L0.567 0.515Q0.581 0.487 0.598 0.445Q0.614 0.403 0.631 0.361Q0.648 0.319 0.66 0.286H0.671Q0.682 0.316 0.697 0.357Q0.713 0.397 0.731 0.439Q0.748 0.481 0.763 0.514L0.984 1.002H1.3L0.816 0Z",1.318]};
+  const gr=y.createLinearGradient(0,0,0,128);gr.addColorStop(0,'#8a8e9a');gr.addColorStop(.3,'#26272d');gr.addColorStop(1,'#050507');y.fillStyle=gr;y.fillRect(0,0,128,128);
+  const ink=new T.MeshMatcapMaterial({matcap:new T.CanvasTexture(cc)});
+  const GC={},glyph=ch=>GC[ch]||(GC[ch]=(()=>{const sp=new T.ShapePath(),tk=GL[ch][0].match(/[A-Za-z]|-?[\d.]+/g),n=()=>+tk[i++];let i=0,c='',x=0,q=0;
+    while(i<tk.length){if(/[A-Za-z]/.test(tk[i]))c=tk[i++];
+      if(c==='M'){x=n();q=n();sp.moveTo(x,q);c='L'}else if(c==='L'){x=n();q=n();sp.lineTo(x,q)}else if(c==='H'){x=n();sp.lineTo(x,q)}else if(c==='V'){q=n();sp.lineTo(x,q)}
+      else if(c==='Q'){const a=n(),b=n();x=n();q=n();sp.quadraticCurveTo(a,b,x,q)}else if(c==='C'){const a=n(),b=n(),d=n(),e=n();x=n();q=n();sp.bezierCurveTo(a,b,d,e,x,q)}else if(c!=='Z')i++}
+    return new T.ExtrudeGeometry(sp.toShapes(true),{depth:.3,bevelEnabled:true,bevelThickness:.03,bevelSize:.02,bevelSegments:2,curveSegments:5})})());
+  const WD=[['HAPPENSTANCE',-.42,.58,-2.4,.07],['BUSINESS STUDIO',.38,.36,-3.6,-.05],['PERFUME TRADE',-.36,-.04,-3,-.06],['EUFORA SILVER',.42,-.34,-1.8,.05]]; // x, y as share of the visible half-width/height
+  const bits=[],words=WD.map(([w,px,py,pz,rz],wi)=>{const g=new T.Group();let cx=0;
+    [...w].forEach(ch=>{if(ch!==' '){const o=new T.Mesh(glyph(ch),ink),u=Math.random()*Math.PI*2,v=Math.acos(2*Math.random()-1),R=10+Math.random()*8;
+      o.userData={to:new T.Vector3(cx,0,0),from:new T.Vector3(cx+R*Math.sin(v)*Math.cos(u),R*Math.sin(v)*Math.sin(u),R*Math.cos(v)),spin:new T.Euler(Math.random()*6-3,Math.random()*6-3,Math.random()*6-3),delay:wi*180+Math.random()*700};
+      g.add(o);bits.push(o)}cx+=ch===' '?.35:GL[ch][1]});
+    g.children.forEach(o=>{o.userData.to.x-=cx/2;o.userData.from.x-=cx/2});
+    g.userData={px,py,pz,rz,wi,w:cx};sc.add(g);return g});
+  const fly=t=>{bits.forEach(o=>{const u=o.userData,p=reduce?1:Math.min(Math.max((t-1900-u.delay)/1500,0),1),e=1-Math.pow(1-p,4);
+    o.position.lerpVectors(u.from,u.to,e);o.rotation.set(u.spin.x*(1-e),u.spin.y*(1-e),u.spin.z*(1-e));o.visible=p>0});
+    words.forEach(g=>{const u=g.userData;g.position.set(Math.max(-u.mx,Math.min(u.mx,u.px*u.hw))-tx*(1.2+u.pz*.2),u.y+(reduce?0:Math.sin(t/2600+u.wi)*.1)+scrollY/innerHeight*(2.2+u.pz*.3),u.pz);g.rotation.set(ty*.2,reduce?0:Math.sin(t/3400+u.wi)*.12,u.rz)})};
+  // u.mx: furthest a word's centre may sit and still show every letter on narrow screens
+  // u.y: words share the band between the header and the sub text, so they never cover it
+  const say=document.querySelector('.say');
+  const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;const tn=Math.tan(Math.PI*16/180);cam.position.z=Math.max(13,4.6/(tn*cam.aspect)); // keep the collage's width on screen
+  words.forEach(g=>{const u=g.userData,d=cam.position.z-u.pz;u.hw=tn*d*cam.aspect;u.hh=tn*d;g.scale.setScalar(u.s=Math.min(.55,1.6*u.hw/u.w));u.mx=Math.max(0,.94*u.hw-u.s*u.w/2);
+    const sy=say.getBoundingClientRect().top-stage.getBoundingClientRect().top,tilt=Math.abs(u.rz)*u.s*u.w/2+.12,yb=u.hh*(1-2*(sy-40)/h)+tilt,yt=u.hh*(1-2*110/h)-u.s-tilt;u.y=yb+(u.py+.34)/.92*Math.max(0,yt-yb)});cam.updateProjectionMatrix()};
+  const sro=new ResizeObserver(size);sro.observe(stage);sro.observe(say);size();
+  let mx=0,my=0,tx=0,ty=0;
+  addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)},{passive:true});
+  stage.classList.add('live');
+  const tick=t=>{tx+=(mx*0.9-tx)*.06;ty+=(my*0.5-ty)*.06;
+    fly(t);r.render(sc,cam);requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+}catch(e){stage.classList.remove('live')}
+}
+</script>
+</body>
+</html>
