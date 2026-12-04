@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eminent Logo Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE an identity studio's concept board, calm and exact
+   IDEA a presentation sheet: each mark shown big, then at work (on cobalt, on ink, as an app icon, at 16px)
+   PICTURE the six marks themselves, drawn as SVG symbols
+   COLOUR stone ground, white panels, cobalt and ink from the approved palette
+   TYPE Archivo, normal and expanded, for wordmark and text
+   LAYOUT intro and recommendation, then a two-column grid of concept cards (one column on phones) */
+:root{color-scheme:light;--stone:#e9e6df;--ink:#111216;--cobalt:#2f3bff;--mute:#4a4742;--line:#d6d3cc;--sans:"Archivo",Helvetica,Arial,sans-serif}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--stone);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-variation-settings:"wdth" 125;font-weight:800}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.intro p{margin:0;max-width:60ch;color:var(--mute)}
+.rec{background:var(--ink);color:var(--stone);border-radius:14px;padding:20px;display:flex;gap:18px;align-items:center}
+.rec svg{width:64px;height:64px;flex:none;color:#fff;--a:var(--cobalt)}
+.rec b{display:block;font-size:17px}
+.rec span{font-size:15px;color:#c9c6bf}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
+.c{background:#fff;border-radius:16px;padding:20px;display:grid;gap:16px;border:1px solid var(--line)}
+.c.pick{outline:2px solid var(--cobalt);outline-offset:-1px}
+.hero{display:grid;place-items:center;aspect-ratio:16/9;background:#faf9f6;border-radius:10px;color:var(--ink);--a:var(--cobalt)}
+.hero svg{width:34%;height:auto}
+.lock{display:flex;align-items:center;gap:14px;padding:4px 2px;color:var(--ink);--a:var(--cobalt)}
+.lock svg{width:44px;height:44px;flex:none}
+.lock .w{line-height:1}
+.lock .w b{display:block;font-variation-settings:"wdth" 125;font-weight:800;font-size:24px;letter-spacing:-.005em}
+.lock .w span{display:block;font-size:12px;font-weight:600;margin-top:5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.uses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.u{border-radius:10px;aspect-ratio:1;display:grid;place-items:center}
+.u svg{width:46%}
+.u.cob{background:var(--cobalt);color:#fff;--a:#fff}
+.u.cob .two{--a:var(--ink)}
+.u.ink{background:var(--ink);color:#e9e6df;--a:var(--cobalt)}
+.u.app{background:var(--stone)}
+.u.app i{width:62%;aspect-ratio:1;border-radius:22%;background:var(--cobalt);display:grid;place-items:center;color:#fff;--a:var(--ink);box-shadow:0 6px 14px rgba(17,18,22,.18)}
+.u.app i svg{width:60%}
+.u.fav{background:var(--stone);color:var(--ink);--a:var(--cobalt);gap:6px;grid-auto-flow:column;align-content:center}
+.u.fav svg{width:auto}
+.c h2{margin:0;font-size:22px;line-height:1.15}
+.c .tag{display:inline-block;margin-left:8px;font-size:13px;font-weight:700;color:#fff;background:var(--cobalt);border-radius:6px;padding:2px 8px;vertical-align:middle}
+.c p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.c p b{color:var(--ink)}
+.cap{font-size:13px;color:var(--mute);margin-top:-8px}
+.foot{margin-top:36px;font-size:15px;color:var(--mute);max-width:70ch}
+@media (max-width:860px){.intro{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.uses{grid-template-columns:repeat(2,minmax(0,1fr))}.lock .w b{font-size:20px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="m-summit" viewBox="0 0 100 100"><path fill="currentColor" d="M10 92V32L50 8l40 24v14H38v10h38v14H38v10h52v12z"/></symbol>
+    <symbol id="m-ascent" viewBox="0 0 100 100"><path fill="currentColor" d="M10 10h82l-10 18H30v13h50l-10 18H30v13h38l-10 18H10z"/></symbol>
+    <symbol id="m-lead" viewBox="0 0 100 100"><path fill="currentColor" d="M10 10h80v18H30v44h60v18H10z"/><rect fill="var(--a)" x="38" y="41" width="20" height="18"/></symbol>
+    <symbol id="m-stack" viewBox="0 0 100 100"><rect fill="currentColor" x="10" y="10" width="20" height="80" rx="5"/><rect fill="currentColor" x="34" y="10" width="56" height="20" rx="5"/><rect fill="var(--a)" x="34" y="40" width="40" height="20" rx="5"/><rect fill="currentColor" x="34" y="70" width="56" height="20" rx="5"/></symbol>
+    <symbol id="m-contour" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"><path d="M18 14v72"/><path d="M18 14c14-8 26 8 40 0s22-7 28-1"/><path d="M18 50c11-7 21 7 32 0s16-6 20-1"/><path d="M18 86c14-8 26 8 40 0s22-7 28-1"/></g></symbol>
+    <symbol id="m-global" viewBox="0 0 100 100"><path fill="none" stroke="currentColor" stroke-width="12" d="M80.6 25.8A40 40 0 1 0 90 50"/><rect fill="currentColor" x="50" y="44" width="46" height="12"/><rect fill="currentColor" x="22" y="30" width="34" height="11"/><rect fill="currentColor" x="22" y="59" width="34" height="11"/></symbol>
+  </defs>
+</svg>
+
+<main class="band">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Eminent logo concepts</h1>
+        <p>Six new marks for Eminent Global Enterprises LLP, all in the approved cobalt, ink and stone. Each one is shown large, next to the wordmark, on cobalt, on ink, as an app icon, and at favicon sizes (16, 24 and 32 pixels), because a group logo has to hold up as a tiny social avatar as well as on a signboard.</p>
+      </div>
+      <div class="rec">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#m-summit"/></svg>
+        <div><b>My recommendation: Summit</b><span>"Eminent" means standing above the rest. The E rises to a peak, so the name and the mark say the same thing, and it holds up at every size.</span></div>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <p class="foot">Tell me which one to develop, or which parts to combine. The chosen mark then gets refined (exact proportions, optical balance at small sizes), a final wordmark, and logo files in SVG, PNG and PDF, and it replaces the current block E on the website and letterhead.</p>
+  </div>
+</main>
+
+<script>
+{
+const C=[
+{id:'summit',n:'Summit',pick:1,idea:'The E rises into a peak: eminence as high ground. It also reads as a roofline, which suits a group with real estate, outlets and offices.',risk:'The roof can read as "property company" on its own, so the wordmark beside it matters.'},
+{id:'ascent',n:'Ascent',idea:'Three arms cut on a forward slant, each a step up: a group that keeps adding businesses and moving forward.',risk:'Slanted cuts suggest speed; it can feel sporty rather than established.'},
+{id:'lead',n:'The One That Leads',idea:'The middle arm breaks free as a cobalt block: the parent company inside its group, or the next venture leaving the frame.',risk:'Needs its two colours; in one colour the floating block is just a square.'},
+{id:'stack',n:'Stacked Ventures',idea:'Four rounded blocks build the E. Each block is a business; together they make one name.',risk:'Friendly and modular, but closer to an app or tech brand than a holding group.'},
+{id:'contour',n:'Contour',idea:'The E drawn in flowing lines, the same wavy contours used on the letterhead and website: trade, travel and growth.',risk:'Thin at 16 px; softer and less authoritative than the solid marks.'},
+{id:'global',n:'Global E',idea:'An open ring that reads as both G and a globe, with the E inside and its middle arm closing the G. "Eminent Global" in one mark.',risk:'Globes are common in group logos; most familiar of the six.'}
+];
+const use=id=>'<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#m-'+id+'"/></svg>';
+document.getElementById('grid').innerHTML=C.map(c=>
+'<article class="c'+(c.pick?' pick':'')+'">'+
+'<div class="hero">'+use(c.id)+'</div>'+
+'<div class="lock">'+use(c.id)+'<div class="w"><b>EMINENT</b><span>Global Enterprises LLP</span></div></div>'+
+'<div class="uses">'+
+'<div class="u cob">'+use(c.id)+'</div>'+
+'<div class="u ink">'+use(c.id)+'</div>'+
+'<div class="u app"><i>'+use(c.id)+'</i></div>'+
+'<div class="u fav"><svg viewBox="0 0 100 100" width="16" height="16" aria-hidden="true"><use href="#m-'+c.id+'"/></svg><svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true"><use href="#m-'+c.id+'"/></svg><svg viewBox="0 0 100 100" width="32" height="32" aria-hidden="true"><use href="#m-'+c.id+'"/></svg></div>'+
+'</div>'+
+'<p class="cap">On cobalt · on ink · app icon · favicon sizes</p>'+
+'<div><h2>'+c.n+(c.pick?'<span class="tag">Recommended</span>':'')+'</h2><p>'+c.idea+'</p><p><b>Watch out:</b> '+c.risk+'</p></div>'+
+'</article>').join('');
+}
+</script>
+</body>
+</html>
