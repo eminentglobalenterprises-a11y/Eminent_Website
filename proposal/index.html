@@ -602,7 +602,7 @@ document.getElementById('fprev').onclick=()=>pick(cur-1);
 document.getElementById('fnext').onclick=()=>pick(cur+1);
 place();
 
-const bn=V.map(v=>v.n).join('<i>✦</i>');
+const bn=V.filter(v=>v.id).map(v=>v.n).join('<i>✦</i>');
 document.getElementById('brands').innerHTML='<span class="g">'+bn+'<i>✦</i></span><span class="g">'+bn+'<i>✦</i></span>';
 
 const tl=document.getElementById('timeline'),fill=document.getElementById('barfill');

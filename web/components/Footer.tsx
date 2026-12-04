@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Fragment } from "react";
-import { PIPELINE, VENTURES } from "@/lib/content";
+import { VENTURES } from "@/lib/content";
 import { E_PATH } from "./Icon";
 
 export function Footer() {
-  const names = [...VENTURES.map((v) => v.name), PIPELINE.name];
+  const names = VENTURES.map((v) => v.name);
   const run = <span className="g">{names.map((n) => <Fragment key={n}>{n}<i>✦</i></Fragment>)}</span>;
   return (
     <footer className="foot" id="contact">
