@@ -192,4 +192,5 @@ Nothing on the site may invent numbers, dates, founder bios, testimonials or cli
 | 4 Dec 2026 | Site built in the planned stack, in `web/`: Next.js 16 (App Router, TypeScript), React Three Fiber for the 3D hero words, GSAP ScrollTrigger for the pinned timeline, Lenis smooth scroll, Tailwind v4 tokens, self-hosted fonts. All copy in one typed file (`web/lib/content.ts`); one static page per venture. Looks and behaves like the approved mock. Drei left out (not needed yet); analytics and CMS not added yet |
 | 4 Dec 2026 | Case-study cards now share the full row when there are fewer than four clients (two clients = two wide cards), instead of sitting in narrow tall columns. On phones they stack one per row |
 | 4 Dec 2026 | Footer brand strip lists only the four ventures; "In the pipeline" removed from it |
+| 4 Dec 2026 | Footer contact filled in: eminentglobalenterprises@gmail.com, +91 90373 10880 (tap to call), Kochi. "Business enquiries" button now opens an email |
 | | *(Further changes and updates to be added here)* |
