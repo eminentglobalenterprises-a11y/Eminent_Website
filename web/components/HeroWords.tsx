@@ -22,7 +22,50 @@ function glyph(ch: string) {
     else if (c === "C") { const a = n(), b = n(), d = n(), e = n(); x = n(); y = n(); sp.bezierCurveTo(a, b, d, e, x, y); }
     else if (c !== "Z") i++;
   }
-  return (geoCache[ch] = new THREE.ExtrudeGeometry(sp.toShapes(), { depth: 0.3, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.02, bevelSegments: 2, curveSegments: 5 }));
+  return (geoCache[ch] = new THREE.ExtrudeGeometry(mockShapes(sp), { depth: 0.3, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.02, bevelSegments: 2, curveSegments: 5 }));
+}
+
+// three r15x ShapePath.toShapes(isCCW = true), as the approved mock used it: it reads the glyph windings backwards,
+// which gives the letters with counters (A, B, D, O, P, R) their half-hollow look. Newer toShapes() draws them solid.
+function mockShapes(sp: THREE.ShapePath): THREE.Shape[] {
+  const subs = sp.subPaths;
+  if (subs.length === 1) { const s = new THREE.Shape(); s.curves = subs[0].curves; return [s]; }
+  const cw = (pts: THREE.Vector2[]) => !THREE.ShapeUtils.isClockWise(pts); // isCCW flips every test
+  const inside = (p: THREE.Vector2, poly: THREE.Vector2[]) => {
+    let r = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const a = poly[i], b = poly[j];
+      if ((a.y > p.y) !== (b.y > p.y) && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) r = !r;
+    }
+    return r;
+  };
+  const holesFirst = !cw(subs[0].getPoints());
+  const shapes: ({ s: THREE.Shape; p: THREE.Vector2[] } | undefined)[] = [undefined];
+  let holes: { h: THREE.Path; p: THREE.Vector2 }[][] = [[]], m = 0;
+  for (const path of subs) {
+    const pts = path.getPoints();
+    if (cw(pts)) {
+      if (!holesFirst && shapes[m]) m++;
+      const s = new THREE.Shape(); s.curves = path.curves;
+      shapes[m] = { s, p: pts };
+      if (holesFirst) m++;
+      holes[m] = [];
+    } else holes[m].push({ h: path, p: pts[0] });
+  }
+  if (!shapes[0]) return subs.map((path) => { const s = new THREE.Shape(); s.curves = path.curves; return s; });
+  if (shapes.length > 1) {
+    const better: typeof holes = shapes.map(() => []);
+    let moved = 0, ambiguous = false;
+    holes.forEach((list, si) => list.forEach((ho) => {
+      let free = true;
+      shapes.forEach((sh, s2) => {
+        if (sh && inside(ho.p, sh.p)) { if (si !== s2) moved++; if (free) { free = false; better[s2].push(ho); } else ambiguous = true; }
+      });
+      if (free) better[si].push(ho);
+    }));
+    if (moved > 0 && !ambiguous) holes = better;
+  }
+  return shapes.filter((x) => x).map((x, i) => { x!.s.holes.push(...(holes[i] ?? []).map((h) => h.h)); return x!.s; });
 }
 
 type Bit = { mesh: THREE.Mesh; from: THREE.Vector3; to: THREE.Vector3; spin: THREE.Euler; delay: number };
